@@ -1,4 +1,4 @@
-Hello friends and welcome to my wonderful world.
+Hello friends and welcome to my wonderful world 🌈
 
 If you are on this page, it is probably because my configuration may
 have made you interested in something and I must have you feel that I
