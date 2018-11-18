@@ -30,4 +30,4 @@ Indeed, even if it is informed about the `systemd` service unit to use `gpg-agen
 
 **NOTE:** the extra directory are used when you use a non-default `gpg` home. The reason of this is that the hash has the length option of a unix socket name which is limited (~ 108 characters).
 
-So, while waiting for the next releases of `gpg` to handle this unix socket length issue, `gnupg` is in the home (`~/.gnupg`)
+So, while waiting for the next releases of `gpg` to handle this unix socket length issue, `gnupg` is in the home (`~/.gnupg`).
