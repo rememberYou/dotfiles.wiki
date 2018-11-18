@@ -12,7 +12,7 @@ However, some wiki pages will only answer a particular question that
 has been asked to me or that I found necessary to answer.
 
 Feel free to contact me if you need more information, either by email
-([mailto:terencio.agozzino@gmail.com](terencio.agozzino@gmail.com)) or by 
+([terencio.agozzino@gmail.com](mailto:terencio.agozzino@gmail.com)) or by 
 [IRC](https://webchat.freenode.net/) (`/q rememberYou`).
 
 Have a good visit ☺️
