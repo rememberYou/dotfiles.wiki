@@ -1,16 +1,14 @@
-<p align="center">
-![Arch Linux Icon](https://upload.wikimedia.org/wikipedia/commons/thumb/archive/a/a5/20151125181813%21Archlinux-icon-crystal-64.svg/120px-Archlinux-icon-crystal-64.svg.png)
-</p>
+![Arch Linux Icon](https://upload.wikimedia.org/wikipedia/commons/7/74/Arch_Linux_logo.svg)
 
-<p align="center">Arch Linux with Btrfs and full disk encryption.</p>
-
----
+# Installation with Btrfs and full disk encryption
 
 After using Ubuntu and Debian for a while, I decided to switch to Arch Linux to provide a simple and lightweight OS. In addition, Arch Linux allows me to keep up to date with the latest versions of packages, which I greatly appreciate.
 
 First of all, you should know that I'm willing to bring a new tutorial because I haven't yet found a tutorial to use Btrfs, encrypting the entire disk, and providing a full installation of the basic packages.
 
 **NOTE:** don't forget that [Arch Wiki](https://wiki.archlinux.org/index.php/Installation_guide) remains the ultimate reference.
+
+---
 
 ### Create a Bootable UEFI USB
 
