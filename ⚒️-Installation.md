@@ -1,7 +1,5 @@
 <p align="center">
-
 ![Arch Linux Icon](https://upload.wikimedia.org/wikipedia/commons/thumb/archive/a/a5/20151125181813%21Archlinux-icon-crystal-64.svg/120px-Archlinux-icon-crystal-64.svg.png)
-
 </p>
 
 <p align="center">Arch Linux with Btrfs and full disk encryption.</p>
