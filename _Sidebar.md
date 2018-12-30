@@ -2,5 +2,5 @@
 
 * [⚒️ Installation](https://github.com/rememberYou/dotfiles/wiki/Installation)
 
-* Other
-  * [🔐 GPG](https://github.com/rememberYou/dotfiles/wiki/GPG)
+* Questions
+  * [🔐 Why don't you use GPG according to XDG specifications?](https://github.com/rememberYou/dotfiles/wiki/GPG)
