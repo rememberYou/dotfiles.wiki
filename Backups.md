@@ -4,11 +4,11 @@ For my daily backups, I use [BorgBackup](https://www.borgbackup.org/), which is 
 
 Avoiding as much as possible the Clouds and servers that do not belong to me, all my backups are done on my 1TB external hard drive. In order to be able to use `BorgBackup` properly, you must create a repository at the place (_e.g._, an external hard disk) where you want to make your backups. Assuming that you want to create a repository on an external hard disk whose UUID partition is `181E9F1E1E9EF44A`, then the command will be:
 
-`borg --encryption=repokey-blake2 /run/media/$USER/181E9F1E1E9EF44A/borg`
+`borg --encryption=keyfile-blake2 /run/media/$USER/181E9F1E1E9EF44A/borg`
 
 **NOTE:** `BLAKE2b` is faster than `SHA256` on Intel/AMD 64-bit CPUs (except AMD Ryzen and future CPUs with SHA extensions).
 
-When the command is executed, you will be asked to enter the passphrase to unlock the `AES-CTR-256` encryption key (by default, stored in the same location as the repository), which will be used to encrypt and decrypt your data.
+When the command is executed, you will be asked to enter the passphrase to unlock the `AES-CTR-256` encryption key (by default, stored in the same location as the repository), which will be used to encrypt and decrypt your data. As we used `keyfile-blake2`, the `AES-CTR-256` encryption key will be stored in `~/.config/borg/keys`.
 
 **TIP:** I recommend you to generate a strong password, with [password-store](https://www.passwordstore.org/).
 
