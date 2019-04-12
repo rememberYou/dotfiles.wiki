@@ -14,7 +14,7 @@ First of all, you should know that I'm willing to bring a new tutorial because I
 
 On the assumption that:
 
--   *X* is the volume ID.
+-   *X* is the volume ID;
 -   *Y* is the partition ID.
 
 #### Make a FAT32 partition with boot flag  #####
