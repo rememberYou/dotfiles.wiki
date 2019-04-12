@@ -10,7 +10,7 @@ First of all, you should know that I'm willing to bring a new tutorial because I
 
 ---
 
-### Create a Bootable UEFI USB
+### Create a bootable UEFI USB
 
 On the assumption that :
 
