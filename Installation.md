@@ -53,14 +53,92 @@ Before proceeding with the installation of Arch Linux, it is important to check 
 -   an Internet access;
 -   booted in UEFI mode or not.
 
-### Internet access
+#### Internet access
 
 To verify that your system has Internet access, you can check it by pinging to any site (_e.g._ Google):
 
     ping -c 3 www.google.com
 
-### Boot mode
+#### Boot mode
 
 To find out if you started in UEFI mode (recommended), simply check that the following command returns a list of defined UEFI variables. Otherwise, it means you have started in BIOS Legacy mode:
 
     efivar -l
+
+### Disk partitioning (UEFI)
+
+The partitioning that follows concerns the UEFI installation. Be careful if you want to install Arch Linux in a Legacy BIOS mode.
+
+#### Introduction
+
+Since I use a Lenovo Thinkpad, I have different names for the partitions:
+
+| Partition name  | Commonly used partition name   |
+| :-------------: | :----------------------------: |
+| /dev/nvme0n1p1  | /dev/sdx1                      |
+| /dev/nvme0n1p2  | /dev/sdx2                      | 
+
+Our Arch Linux will have two partitions:
+
+| Mount point | Partition name | Partition type | Bootable flag | Suggested size          |
+| :---------- | :------------- | :------------- | :------------ | :---------------------- |
+| /efi        | /dev/nvme0n1p1 | EFI System     | Yes           | 512 Mo                  |
+| /           | /dev/nvme0n1p2 | Linux LVM      | No            | Remainder of the device |
+
+Where `/` is the partition that will be encrypted and that will be a LVM having a physical volume containing a group volume that has two logical volumes:
+
+1. `swap`
+2. `root`
+
+Finally, we will format the `root` volume in `Btrfs` and create two sub-volume:
+
+1. `/mnt/root`
+2. `/mnt/home`
+
+**NOTE:** according to Theodore Ts'o, principal developer of `ext3` and `ext4` file systems, `ext4` has improved features, it is not a major advance; it uses old technology and is a stop-gap. He adds that `Btrfs` is the best direction because "it offersimprovements in scalability, reliability and ease of management".
+
+Without going into details, `Btrfs` is stable, allows for better data compression, easily handles snapshots and RAIDs.
+
+#### Creation of the file system
+
+In order to know the name of your disk, it is necessary to list the partition tables for the specified devices:
+
+    fdisk -l
+
+Let's select our disk to build the table:
+
+    gdisk /dev/nvme0n1
+
+Then, create a new empty GTP partition table by pressing the `o` key.
+
+#### EFI
+
+    Partition number (1-128, default 1):
+    First sector (2048-2000409230, default = 2048) or {+-}size{KMGTP}:
+    Last sector (2048-2000409230, default = 2000409230) or {+-}size{KMGTP}: 512M
+    Current type is'Linux filesystem'
+    Hex code or GUID (L to show codes, Enter = 8300): ef00
+    Changed type of partition to 'EFI System'
+
+#### /
+
+    Partition number (2-128, default 2):
+    First sector (1050624-2000409230, default = 1050624) or {+-}size{KMGTP}:
+    Last sector (1050624-2000409230, default = 2000409230) or {+-}size{KMGTP}:
+    Current type is'Linux filesystem'Hex code or GUID (L to show codes, Enter = 8300): 8e00
+    Changed type of partition to'Linux LVM'
+
+#### Print the partition table
+
+Before writing the two partitions, check that they are correct by pressing the `p` key. 
+
+You should have such a partition table:
+
+| Number       | Start (sector)   | End (sector)    | Size           | Code | Name       |
+| :----------: | --------------:  | --------------: | :------------- | :--- | :--------- |
+| 1            | 2048             | 1050623         | 512.0 MiB      | EF00 | EFI System |
+| 2            | 1050624          | 2000409230      | 953.4 GiB      | 8E00 | Linux LVM  |
+
+#### Write the partition table
+
+Now that the partition table is created, all you have to do is write it to the disk by pressing the `w` key.
