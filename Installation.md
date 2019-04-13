@@ -142,3 +142,24 @@ You should have such a partition table:
 #### Write the partition table
 
 Now that the partition table is created, all you have to do is write it to the disk by pressing the `w` key.
+
+### Setup disk encryption
+
+In order to enable disk encryption, we will first create a root LUKS volume, open it and then format it.
+
+To keep it short, LUKS is a container format that will be used to encrypt containers, where our encryption key will be stored.
+
+#### Creation of a root LUKS volume
+
+To encrypt our `/` partition, we will use the `cryptsetup` tool:
+
+    cryptsetup --cipher aes-xts-plain64 --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2
+    Are you sure? YES
+    Enter passphrase (twice)
+
+#### Opening the root LUKS volume as block device
+
+The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme0n1p2` disk and name it `root`:
+
+    cryptsetup luksOpen /dev/nvme0n1p2 root
+    Enter passphrase
