@@ -7,7 +7,7 @@
 <a href="#disk-encryption">Setup disk encryption</a>
 </p>
 
-# Installation with Btrfs and full disk encryption
+## Installation with Btrfs and full disk encryption
 
 After using Ubuntu and Debian for a while, I decided to switch to Arch Linux to provide a simple and lightweight OS. In addition, Arch Linux allows me to keep up to date with the latest versions of packages, which I greatly appreciate.
 
