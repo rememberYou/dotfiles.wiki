@@ -1,7 +1,9 @@
-[🏡 dotfiles](https://github.com/rememberYou/dotfiles/wiki)
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Archlinux-icon-crystal-64.svg/600px-Archlinux-icon-crystal-64.svg.png" style="width: 100%" />
 
-* [⚒️ Installation](https://github.com/rememberYou/dotfiles/wiki/Installation)
+<h3 align="center">
+  <a href="https://github.com/rememberYou/dotfiles/wiki/Installation">⚒️ Installation</a>
+</h3>
 
-* FAQ
-  * [🔐 Why don't you use GPG according to XDG specifications?](https://github.com/rememberYou/dotfiles/wiki/GPG)
-  * [💾 How do you manage your backups?](https://github.com/rememberYou/dotfiles/wiki/backups)
+<h3 align="center">
+  <a href="https://github.com/rememberYou/dotfiles/wiki">FAQ</a>
+</h3>
