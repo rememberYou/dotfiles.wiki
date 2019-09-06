@@ -5,5 +5,5 @@
 </h3>
 
 <h3 align="center">
-  <a href="https://github.com/rememberYou/dotfiles/wiki">FAQ</a>
+  <a href="https://github.com/rememberYou/dotfiles/wiki/FAQ">FAQ</a>
 </h3>
