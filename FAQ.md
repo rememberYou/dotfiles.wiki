@@ -41,7 +41,7 @@ Indeed, even if it is informed about the `systemd` service unit to use `gpg-agen
 
 So, while waiting for the next releases of `gpg` to handle this unix socket length issue, `gnupg` is in the home (`~/.gnupg`).
 
-### <a href="#backups-management"></a>How do you manage your backups?
+### <a name="backups-management"></a>How do you manage your backups?
 
 For my daily backups, I use [BorgBackup](https://www.borgbackup.org/), which is a backup deduplication program with optional compression and authenticated encryption. This program supports all `rsync` features, with the added benefit of remote side encryption.
 
