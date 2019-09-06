@@ -1,5 +1,12 @@
 ![Arch Linux Icon](https://upload.wikimedia.org/wikipedia/commons/7/74/Arch_Linux_logo.svg)
 
+<p align="center">
+<a href="#bootable">Create a bootable UEFI USB</a> &mdash;
+<a href="#before">Before installation</a> &mdash;
+<a href="#partitioning">Disk partitioning</a> &mdash;
+<a href="#encryption">Setup disk encryption</a>
+</p>
+
 # Installation with Btrfs and full disk encryption
 
 After using Ubuntu and Debian for a while, I decided to switch to Arch Linux to provide a simple and lightweight OS. In addition, Arch Linux allows me to keep up to date with the latest versions of packages, which I greatly appreciate.
