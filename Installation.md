@@ -1,10 +1,10 @@
 ![Arch Linux Icon](https://upload.wikimedia.org/wikipedia/commons/7/74/Arch_Linux_logo.svg)
 
 <p align="center">
-<a href="#bootable">Create a bootable UEFI USB</a> &mdash;
-<a href="#before">Before installation</a> &mdash;
-<a href="#partitioning">Disk partitioning</a> &mdash;
-<a href="#encryption">Setup disk encryption</a>
+<a href="#bootable-uefi-usb">Create a bootable UEFI USB</a> &mdash;
+<a href="#before-installation">Before installation</a> &mdash;
+<a href="#disk-partitioning">Disk partitioning</a> &mdash;
+<a href="#disk-encryption">Setup disk encryption</a>
 </p>
 
 # Installation with Btrfs and full disk encryption
@@ -17,7 +17,7 @@ First of all, you should know that I'm willing to bring a new tutorial because I
 
 ---
 
-### Create a bootable UEFI USB
+### <a name="bootable-uefi-usb"></a>Create a bootable UEFI USB
 
 On the assumption that:
 
@@ -54,7 +54,7 @@ To do that, checks the following things:
 -   USB Flash Drive is first on the priority of boot;
 -   Secure Boot is disabled.
 
-### Before installation
+### <a name="before-installation"></a>Before installation
 
 Before proceeding with the installation of Arch Linux, it is important to check if you have:
 -   an Internet access;
@@ -72,7 +72,7 @@ To find out if you started in UEFI mode (recommended), simply check that the fol
 
     efivar -l
 
-### Disk partitioning (UEFI)
+### <a name="disk-partitioning"></a>Disk partitioning (UEFI)
 
 The partitioning that follows concerns the UEFI installation. Be careful if you want to install Arch Linux in a Legacy BIOS mode.
 
@@ -150,7 +150,7 @@ You should have such a partition table:
 
 Now that the partition table is created, all you have to do is write it to the disk by pressing the `w` key.
 
-### Setup disk encryption
+### <a name="disk-encryption"></a>Setup disk encryption
 
 In order to enable disk encryption, we will first create a root LUKS volume, open it and then format it.
 
