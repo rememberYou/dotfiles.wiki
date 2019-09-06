@@ -1,5 +1,3 @@
-## FAQ
-
 <p align="center">
 <a href="#gpg-xdg">GPG according to XDG specifications</a> &mdash;
 <a href="#backups-management">Backups management</a>
