@@ -7,13 +7,32 @@
 <a href="#disk-encryption">Setup disk encryption</a>
 </p>
 
-## Installation with Btrfs and full disk encryption
+## Installation with LVM on LUKS and Btrfs
 
 After using Ubuntu and Debian for a while, I decided to switch to Arch Linux to provide a simple and lightweight OS. In addition, Arch Linux allows me to keep up to date with the latest versions of packages, which I greatly appreciate.
 
-First of all, you should know that I'm willing to bring a new tutorial because I haven't yet found a tutorial to use Btrfs, encrypting the entire disk and providing a full installation of the basic packages.
+First of all, you should know that I'm willing to bring a new tutorial to bring my knowledge on some details. After reading about it, I found that the right compromise between safety and comfort was still LVM on LUKS.
+
+The main reason for this choice of encryption is that I like to have a key to unlock all the volumes of the LVM, without going through one (or more) USB keys and risk losing them.
 
 **NOTE:** don't forget that [Arch Wiki](https://wiki.archlinux.org/index.php/Installation_guide) remains the ultimate reference.
+
+After this installation, you will have the following disk layout:
+```
++-----------------------------------------------------------------------+ +----------------+
+| Logical volume 1      | Logical volume 2      | Logical volume 3      | | Boot partition |
+|                       |                       |                       | |                |
+| [SWAP]                | /                     | /home                 | | /boot          |
+|                       |                       |                       | |                |
+| /dev/MyVolGroup/swap  | /dev/MyVolGroup/root  | /dev/MyVolGroup/home  | |                |
+|_ _ _ _ _ _ _ _ _ _ _ _|_ _ _ _ _ _ _ _ _ _ _ _|_ _ _ _ _ _ _ _ _ _ _ _| | (may be on     |
+|                                                                       | | other device)  |
+|                         LUKS2 encrypted partition                     | |                |
+|                           /dev/sda1                                   | | /dev/sdb1      |
++-----------------------------------------------------------------------+ +----------------+
+```
+
+where only the `/boot` partition is not encrypted.
 
 ---
 
@@ -72,13 +91,59 @@ To find out if you started in UEFI mode (recommended), simply check that the fol
 
     efivar -l
 
+### Secure erasure
+
+Before the disk partitioning we need to avoid cryptographic attacks or unwanted file recovery. This is done by performing a secure erasure from the disk by overwriting the entire drive with random data. 
+
+**NOTE:** overwriting the entire drive with random data can take hours or even days, according to the size of your drive.
+
+#### SSD memory cell clearing
+
+If like me you have an SSD, consider performing a SSD memory cell clearing to minimize flash memory cache artifacts.
+
+Since I use a Lenovo ThinkPad, I have a different name for the SSD:
+
+| SSD name      | Commonly used SSD name         |
+| :-----------: | :----------------------------: |
+| /dev/nvme0n1  | /dev/sdx1                      |
+
+Replace `/dev/nvme0n1` with your SSD name.
+
+##### Make sure the drive security is not frozen:
+
+    hdparm -I /dev/nvme0n1 | grep frozen
+
+If it is indicated `non frozen`, then you can continue. Otherwise, I invite you to read the [documentation](https://wiki.archlinux.org/index.php/Solid_state_drive/Memory_cell_clearing) and resolve this issue before going any further.
+
+##### Enable security by setting a user password
+
+This will allow the SSD to be locked until the next power-up cycle, denying normal access until it is unlocked with the correct password:
+
+    dparm --user-master u --security-set-pass ihateWindows /dev/nvme0n1 security_password="ihateWindows"    
+
+**NOTE:** this password is only temporary because after the secure deletion, the password will be reset to `NULL`.
+
+Before going any further, check that the command below displays `enabled`:
+
+    hdparm -I /dev/nvme0n1
+
+##### Issue the ATA Secure Erase command:
+
+Let's notify the SSD's BIOS to perform its secure erase:
+
+    dparm --user-master u --security-erase ihateWindows /dev/nvme0n1
+
+Finally, after a successful deletion, the security of the SSD must be automatically disabled . the command below must displays `enabled`:
+
+    hdparm -I /dev/nvme0n1
+
 ### <a name="disk-partitioning"></a>Disk partitioning (UEFI)
 
 The partitioning that follows concerns the UEFI installation. Be careful if you want to install Arch Linux in a Legacy BIOS mode.
 
 #### Introduction
 
-Since I use a Lenovo Thinkpad, I have different names for the partitions:
+First of all, I have different names for the partitions, but don't be lost for so little:
 
 | Partition name  | Commonly used partition name   |
 | :-------------: | :----------------------------: |
@@ -92,7 +157,7 @@ Our Arch Linux will have two partitions:
 | /efi        | /dev/nvme0n1p1 | EFI System     | Yes           | 512 Mo                  |
 | /           | /dev/nvme0n1p2 | Linux LVM      | No            | Remainder of the device |
 
-Where `/` is the partition that will be encrypted and that will be a LVM having a physical volume containing a group volume that has two logical volumes:
+Where `/` will be a LVM encrypted partition having a group volume containing a physical volume and two logical volumes:
 
 1. `swap`
 2. `root`
@@ -160,13 +225,39 @@ To keep it short, LUKS is a container format that will be used to encrypt contai
 
 To encrypt our `/` partition, we will use the `cryptsetup` tool:
 
-    cryptsetup --cipher aes-xts-plain64 --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2
+    cryptsetup --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2
     Are you sure? YES
     Enter passphrase (twice)
 
+**NOTE:** the majority of current CPU platforms being 64 bits, I recommend using `SHA-512` which allows better performance than the `SHA-256` for keys of size ≥ 256 bytes (default size for `cryptsetup`).
+
 #### Opening the root LUKS volume as block device
 
-The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme0n1p2` disk and name it `root`:
+The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme0n1p2` disk and name it `cryptlvm`:
 
-    cryptsetup luksOpen /dev/nvme0n1p2 root
+    cryptsetup luksOpen /dev/nvme0n1p2 cryptlvm
     Enter passphrase
+
+### <a name="lvm"></a>Setup of the LVM
+
+#### Creation of a root LUKS volume
+
+    pvcreate /dev/mapper/cryptlvm
+    
+    vgcreate MyVolGroup /dev/mapper/cryptlvm
+
+    lvcreate -L 8G MyVolGroup -n swap
+    lvcreate -l 100%FREE MyVolGroup -n root
+
+#### Formatting file systems
+
+    mkswap /dev/MyVolGroup/swap
+    mkfs.ext4 /dev/MyVolGroup/root
+    mkfs.ext4 /dev/MyVolGroup/home
+
+#### Mounting file systems
+    
+    swapon /dev/MyVolGroup/swap
+    mount /dev/MyVolGroup/root /mnt
+    mkdir /mnt/home
+    mount /dev/MyVolGroup/home /mnt/home
