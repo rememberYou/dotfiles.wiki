@@ -301,7 +301,7 @@ LVM is a logical volume manager for the Linux kernel. It is thanks to it that we
 
 Subvolumes are part of the filesystem with its own and independent file/directory hierarchy, where each subvolumes can share file extents. 
 
-**NOTE:** a snapshot is also subvolume, but with a given initial content of the original subvolume.
+**NOTE:** a snapshot is also a subvolume, but with a given initial content of the original subvolume.
 
 #### Create Btrfs subvolumes
 
