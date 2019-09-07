@@ -3,12 +3,13 @@
 <p align="center">
 <a href="#bootable-uefi-usb">Create a bootable UEFI USB</a> &mdash;
 <a href="#before-installation">Before installation</a> &mdash;
-<a href="#secure-erasure">Secure erasure</a> &mdash;
+<a href="#secure-erasure">Secure erasure</a> <br />
 <a href="#disk-partitioning">Disk partitioning</a> &mdash;
 <a href="#disk-encryption">Setup disk encryption</a> &mdash;
+<a href="#setup-lvm">Setup of the LVM</a> <br />
 <a href="#formatting-fs">Formatting file systems</a> &mdash;
 <a href="#mounting-fs">Mounting file systems</a> &mdash;
-<a href="#btrfs-subvolumes">Btrfs subvolumes</a> &mdash;
+<a href="#btrfs-subvolumes">Btrfs subvolumes</a>
 </p>
 
 ## Installation with LVM on LUKS and Btrfs
@@ -266,7 +267,7 @@ The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme
 
 The decrypted container is now available at `/dev/mapper/cryptlvm`.
 
-### <a name="lvm"></a>Setup of the LVM
+### <a name="setup-lvm"></a>Setup of the LVM
 
 LVM is a logical volume manager for the Linux kernel. It is thanks to it that we can easily resize our partitions if necessary.
 
