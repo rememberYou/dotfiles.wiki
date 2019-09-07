@@ -5,7 +5,10 @@
 <a href="#before-installation">Before installation</a> &mdash;
 <a href="#secure-erasure">Secure erasure</a> &mdash;
 <a href="#disk-partitioning">Disk partitioning</a> &mdash;
-<a href="#disk-encryption">Setup disk encryption</a>
+<a href="#disk-encryption">Setup disk encryption</a> &mdash;
+<a href="#formatting-fs">Formatting file systems</a> &mdash;
+<a href="#mounting-fs">Mounting file systems</a> &mdash;
+<a href="#btrfs-subvolumes">Btrfs subvolumes</a> &mdash;
 </p>
 
 ## Installation with LVM on LUKS and Btrfs
@@ -33,7 +36,7 @@ After this installation, you will have the following disk layout:
 +-----------------------------------------------------------------------+ +----------------+
 ```
 
-where only the `/boot` partition is not encrypted.
+where only the `/boot` partition is not encrypted as the bootloader needs to access the `/boot` directory and thus load the `initramfs`/encryption modules needed to load the rest of the system.
 
 ---
 
@@ -100,13 +103,13 @@ Before the disk partitioning we need to avoid cryptographic attacks or unwanted 
 
 #### SSD memory cell clearing
 
-If like me you have an SSD, consider performing a SSD memory cell clearing to minimize flash memory cache artifacts.
+If like me you have an SSD, consider performing a SSD memory cell clearing to minimize flash memory cache artifacts. Otherwise, I invite you to directly go to the <a href="#wipe-empty-disk">next section</a>.
 
 Since I use a Lenovo ThinkPad, I have a different name for the SSD:
 
 | SSD name      | Commonly used SSD name         |
 | :-----------: | :----------------------------: |
-| /dev/nvme0n1  | /dev/sdx1                      |
+| /dev/nvme0n1  | /dev/sdx                       |
 
 Replace `/dev/nvme0n1` with your SSD name.
 
@@ -137,6 +140,28 @@ Let's notify the SSD's BIOS to perform its secure erase:
 Finally, after a successful deletion, the security of the SSD must be automatically disabled . the command below must displays `enabled`:
 
     hdparm -I /dev/nvme0n1
+
+#### <a name="wipe-empty-disk"></a>Wipe on an empty disk 
+
+Let's fill our disk with random data to protect ourselves in order to protect ourselves against disclosure of usage patterns.
+
+##### Create a temporary encrypted container on the complete device to be encrypted
+
+    cryptsetup open --type plain -d /dev/urandom /dev/nvme0n1 to_be_wiped
+
+Once done, check that the container exists:
+
+    lsblk
+
+##### Wipe the container with zeros 
+
+    dd if=/dev/zero of=/dev/mapper/to_be_wiped bs=4096 status=progress
+
+**NOTE:** a use of `if=/dev/urandom` is not required as the encryption cipher is used for randomness.
+
+##### Close the temporary container
+
+    cryptsetup close to_be_wiped
 
 ### <a name="disk-partitioning"></a>Disk partitioning (UEFI)
 
@@ -239,26 +264,72 @@ The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme
     cryptsetup luksOpen /dev/nvme0n1p2 cryptlvm
     Enter passphrase
 
+The decrypted container is now available at `/dev/mapper/cryptlvm`.
+
 ### <a name="lvm"></a>Setup of the LVM
 
-#### Creation of a root LUKS volume
+LVM is a logical volume manager for the Linux kernel. It is thanks to it that we can easily resize our partitions if necessary.
+
+#### Create a physical volume on top of the opened LUKS container
 
     pvcreate /dev/mapper/cryptlvm
+
+#### Add the previously created physical volume to a volume group
     
     vgcreate MyVolGroup /dev/mapper/cryptlvm
 
-    lvcreate -L 8G MyVolGroup -n swap
+#### Create all the logical volumes on the volume group
+
+    lvcreate -L 24G MyVolGroup -n swap
     lvcreate -l 100%FREE MyVolGroup -n root
 
-#### Formatting file systems
+**NOTE:** to determine the perfect size for your swap memory, refer to [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86)
 
-    mkswap /dev/MyVolGroup/swap
-    mkfs.ext4 /dev/MyVolGroup/root
-    mkfs.ext4 /dev/MyVolGroup/home
+### <a name="formatting-fs"></a>Formatting file systems
 
-#### Mounting file systems
+    mkswap /dev/mapper/MyVolGroup-swap
+    mkfs.fat -F32 /dev/nvme0n1p1
+    mkfs.btrfs -L btrfs /dev/mapper/MyVolGroup-root
+
+### <a name="mounting-fs"></a>Mounting file systems
     
-    swapon /dev/MyVolGroup/swap
-    mount /dev/MyVolGroup/root /mnt
-    mkdir /mnt/home
-    mount /dev/MyVolGroup/home /mnt/home
+    swapon /dev/mapper/MyVolGroup-swap
+    mount /dev/mapper/MyVolGroup-root /mnt
+
+### <a name="btrfs-subvolumes"></a>Btrfs subvolumes
+
+subvolumes are part of the filesystem with its own and independent file/directory hierarchy, where each subvolumes can share file extents. 
+
+**NOTE:** a snapshot is also subvolume, but with a given initial content of the original subvolume.
+
+#### Create Btrfs subvolumes
+
+    btrfs subvolume create /mnt/root
+    btrfs subvolume create /mnt/home
+    umount /mnt
+
+#### Mounting Btrfs subvolumes
+
+    mkdir /mnt/{boot,home}
+
+    SSD_MOUNTS="autodefrag,compress=lzo,discard,inode_cache,noatime,nodev,rw,space_cache,ssd"
+    mount -o subvol=root,$SSD_MOUNTS /dev/mapper/MyVolGroup-root /mnt
+    mount -o subvol=home,$SSD_MOUNTS,nosuid /dev/mapper/MyVolGroup-root /mnt/home
+
+    EFI_MOUNTS="discard,noatime,nodev,noexec,nosuid,rw"
+    mount -o $EFI_MOUNTS /dev/nvme0n1p1 /mnt/boot
+
+Small details on the options given with the `-o` flag:
+-   `autodefrag`: enable automatic file defragmentation for small random writes in files with a maximum file size of 64K.
+-   `compress=lzo`: compresses files with the lzo type which is a lossless data compression algorithm that is focused on decompression speed.
+-   `discard`: enable discarding of freed file blocks using TRIM operation (useful for SSD devices).
+-   `inode_cache`: enable free inode number caching (may cause an overflow problem when the free space checksums do not match one page).
+-   `noatime`: allows measurable performance gains by eliminating the need for the system to write to the file system for files that are simply read.
+-   `nodev`: disallows creating and accessing device nodes (used in particular for special files in /dev).
+-   `noexec`: does not allow the execution of executable binaries in the mounted file system.
+-   `nosuid`: specifies that the filesystem cannot contain set userid files.
+-   `rw`: allows reading and writing.
+-   `space_cache`: control the free space cache. This greatly improves performance when reading block group free space into memory.
+-   `ssd`: by default, Btrfs will enable or disable SSD allocation heuristics depending on whether a rotational or non-rotational device is in use.
+
+**NOTE:** some of these options are not useful to you, for example if you don't use an SSD.
