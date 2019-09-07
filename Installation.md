@@ -3,6 +3,7 @@
 <p align="center">
 <a href="#bootable-uefi-usb">Create a bootable UEFI USB</a> &mdash;
 <a href="#before-installation">Before installation</a> &mdash;
+<a href="#secure-erasure">Secure erasure</a> &mdash;
 <a href="#disk-partitioning">Disk partitioning</a> &mdash;
 <a href="#disk-encryption">Setup disk encryption</a>
 </p>
@@ -91,7 +92,7 @@ To find out if you started in UEFI mode (recommended), simply check that the fol
 
     efivar -l
 
-### Secure erasure
+### <a name="secure-erasure"></a>Secure erasure
 
 Before the disk partitioning we need to avoid cryptographic attacks or unwanted file recovery. This is done by performing a secure erasure from the disk by overwriting the entire drive with random data. 
 
