@@ -299,7 +299,7 @@ LVM is a logical volume manager for the Linux kernel. It is thanks to it that we
 
 ### <a name="btrfs-subvolumes"></a>Btrfs subvolumes
 
-subvolumes are part of the filesystem with its own and independent file/directory hierarchy, where each subvolumes can share file extents. 
+Subvolumes are part of the filesystem with its own and independent file/directory hierarchy, where each subvolumes can share file extents. 
 
 **NOTE:** a snapshot is also subvolume, but with a given initial content of the original subvolume.
 
@@ -333,4 +333,4 @@ Small details on the options given with the `-o` flag:
 -   `space_cache`: control the free space cache. This greatly improves performance when reading block group free space into memory.
 -   `ssd`: by default, Btrfs will enable or disable SSD allocation heuristics depending on whether a rotational or non-rotational device is in use.
 
-**NOTE:** some of these options are not useful to you, for example if you don't use an SSD.
+**NOTE:** some of these options are not useful to you if you don't use an SSD.
