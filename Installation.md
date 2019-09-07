@@ -284,7 +284,7 @@ LVM is a logical volume manager for the Linux kernel. It is thanks to it that we
     lvcreate -L 24G MyVolGroup -n swap
     lvcreate -l 100%FREE MyVolGroup -n root
 
-**NOTE:** to determine the perfect size for your swap memory, refer to [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86)
+**NOTE:** to determine the perfect size for your swap memory, refer to [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86).
 
 ### <a name="formatting-fs"></a>Formatting file systems
 
