@@ -284,7 +284,16 @@ LVM is a logical volume manager for the Linux kernel. It is thanks to it that we
     lvcreate -L 24G MyVolGroup -n swap
     lvcreate -l 100%FREE MyVolGroup -n root
 
-**NOTE:** to determine the perfect size for your swap memory, refer to [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86).
+**NOTE:** to determine the perfect size for your swap memory, refer to this table:
+
+| RAM          | Recommended swap space              | Recommended swap space for hibernation |
+| :----------- | :-------------------------------    | :------------------------------------- |
+| < 2 GB       | 2 * RAM                             | 3 * RAM                                |
+| 2 GB - 8 GB  | RAM                                 | 2 * RAM                                |
+| 8 GB - 64 GB | (4 GB - 0.5 GB) * the amount of RAM | 1.5 * RAM                              |
+| > 64 GB      | ≥ 4GB                               | hibernation not recommended            |
+
+Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86).
 
 ### <a name="formatting-fs"></a>Formatting file systems
 
@@ -334,3 +343,15 @@ Small details on the options given with the `-o` flag:
 -   `ssd`: by default, Btrfs will enable or disable SSD allocation heuristics depending on whether a rotational or non-rotational device is in use.
 
 **NOTE:** some of these options are not useful to you if you don't use an SSD.
+
+### <a name="base-system-installation"></a>Base system installation
+
+    pacstrap /mnt base base-devel btrfs-progs iw wpa_supplicant
+
+`pacstrap` is the version of `pacman` which will install the given packages onto a given root file system (in this case the one located at /mnt).
+
+`base` and `base-devel` are package groups, which include basic libraries like `gcc` and `linux`.
+
+Since we use Btrfs, we need to install btrfs-progs which is a userspace utilities to manage btrfs filesystems.
+
+iw and wpa_supplicant are packages that allow us to use Wireless configurat
