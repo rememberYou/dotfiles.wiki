@@ -7,9 +7,11 @@
 <a href="#disk-partitioning">Disk partitioning</a> &mdash;
 <a href="#disk-encryption">Setup disk encryption</a> &mdash;
 <a href="#setup-lvm">Setup of the LVM</a> <br />
-<a href="#formatting-fs">Formatting file systems</a> &mdash;
-<a href="#mounting-fs">Mounting file systems</a> &mdash;
-<a href="#btrfs-subvolumes">Btrfs subvolumes</a>
+<a href="#formatting-fs">Formatting the file systems</a> &mdash;
+<a href="#btrfs-subvolumes">Btrfs subvolumes</a> &mdash;
+<a href="#base-system">Base system</a> <br />
+<a name="setup-boot-manager">Setup of the boot manager</a> &mdash;
+<a href="#reboot">Reboot</a>
 </p>
 
 ## Installation with LVM on LUKS and Btrfs
@@ -295,16 +297,17 @@ LVM is a logical volume manager for the Linux kernel. It is thanks to it that we
 
 Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86).
 
-### <a name="formatting-fs"></a>Formatting file systems
+### <a name="formatting-fs"></a>Formatting the file systems
 
-    mkswap /dev/mapper/MyVolGroup-swap
+As partitions are created, each of them must be formatted with an appropriate file system:
+
     mkfs.fat -F32 /dev/nvme0n1p1
     mkfs.btrfs -L btrfs /dev/mapper/MyVolGroup-root
 
-### <a name="mounting-fs"></a>Mounting file systems
-    
+Let's do the same for the swap, in addition to enabling devices and files for paging and swapping:
+
+    mkswap /dev/mapper/MyVolGroup-swap
     swapon /dev/mapper/MyVolGroup-swap
-    mount /dev/mapper/MyVolGroup-root /mnt
 
 ### <a name="btrfs-subvolumes"></a>Btrfs subvolumes
 
@@ -314,6 +317,7 @@ Subvolumes are part of the filesystem with its own and independent file/director
 
 #### Create Btrfs subvolumes
 
+    mount /dev/mapper/MyVolGroup-root /mnt
     btrfs subvolume create /mnt/root
     btrfs subvolume create /mnt/home
     umount /mnt
@@ -326,32 +330,163 @@ Subvolumes are part of the filesystem with its own and independent file/director
     mount -o subvol=root,$SSD_MOUNTS /dev/mapper/MyVolGroup-root /mnt
     mount -o subvol=home,$SSD_MOUNTS,nosuid /dev/mapper/MyVolGroup-root /mnt/home
 
-    EFI_MOUNTS="discard,noatime,nodev,noexec,nosuid,rw"
-    mount -o $EFI_MOUNTS /dev/nvme0n1p1 /mnt/boot
+    mount -o discard,noatime,nodev,noexec,nosuid,rw /dev/nvme0n1p1 /mnt/boot
 
 Small details on the options given with the `-o` flag:
--   `autodefrag`: enable automatic file defragmentation for small random writes in files with a maximum file size of 64K.
--   `compress=lzo`: compresses files with the lzo type which is a lossless data compression algorithm that is focused on decompression speed.
--   `discard`: enable discarding of freed file blocks using TRIM operation (useful for SSD devices).
--   `inode_cache`: enable free inode number caching (may cause an overflow problem when the free space checksums do not match one page).
--   `noatime`: allows measurable performance gains by eliminating the need for the system to write to the file system for files that are simply read.
--   `nodev`: disallows creating and accessing device nodes (used in particular for special files in /dev).
--   `noexec`: does not allow the execution of executable binaries in the mounted file system.
--   `nosuid`: specifies that the filesystem cannot contain set userid files.
--   `rw`: allows reading and writing.
--   `space_cache`: control the free space cache. This greatly improves performance when reading block group free space into memory.
--   `ssd`: by default, Btrfs will enable or disable SSD allocation heuristics depending on whether a rotational or non-rotational device is in use.
+- `autodefrag`: enable automatic file defragmentation for small random writes in files with a maximum file size of 64K.
+- `compress=lzo`: compresses files with the lzo type which is a lossless data compression algorithm that is focused on decompression speed.
+- `discard`: enable discarding of freed file blocks using TRIM operation (useful for SSD devices).
+- `inode_cache`: enable free inode number caching (may cause an overflow problem when the free space checksums do not match one page).
+- `noatime`: allows measurable performance gains by eliminating the need for the system to write to the file system for files that are simply read.
+- `nodev`: disallows creating and accessing device nodes (used in particular for special files in /dev).
+- `noexec`: does not allow the execution of executable binaries in the mounted file system.
+- `nosuid`: specifies that the filesystem cannot contain set userid files.
+- `rw`: allows reading and writing.
+- `space_cache`: control the free space cache. This greatly improves performance when reading block group free space into memory.
+- `ssd`: by default, Btrfs will enable or disable SSD allocation heuristics depending on whether a rotational or non-rotational device is in use.
 
 **NOTE:** some of these options are not useful to you if you don't use an SSD.
 
-### <a name="base-system-installation"></a>Base system installation
+### <a name="base-system"></a>Base system
 
-    pacstrap /mnt base base-devel btrfs-progs iw wpa_supplicant
+#### Installation of the packages onto a given root file system
 
-`pacstrap` is the version of `pacman` which will install the given packages onto a given root file system (in this case the one located at /mnt).
+    pacstrap /mnt base base-devel btrfs-progs dialog wireless_tools wpa_supplicant --no-confirm
 
-`base` and `base-devel` are package groups, which include basic libraries like `gcc` and `linux`.
+Small details about the given packages to `pacstrap`:
+- `base` and `base-devel`: package groups which include basic libraries like `gcc` and `linux`.
+- `btrfs-progs`: userspace utilities to manage btrfs filesystems.
+- `dialog`: tool to display dialog boxes from shell scripts (useful for `wifi-menu`).
+- `wireless_tools`: tools allowing to manipulate the Wireless Extensions.
+- `wpa_supplicant`: support for WEP, WPA and WPA2.
 
-Since we use Btrfs, we need to install btrfs-progs which is a userspace utilities to manage btrfs filesystems.
+#### Configuration of the system
 
-iw and wpa_supplicant are packages that allow us to use Wireless configurat
+##### Generate an fstab file
+
+    genfstab -U /mnt >> /mnt/etc/fstab
+
+##### Change root into the new system
+
+    arch-chroot /mnt
+
+##### Set the time zone
+
+    ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
+
+Generate `/etc/adjtime`:
+    
+    hwclock --systohc
+
+##### Localization
+
+Replace `en_US` by your location in the next command and execute it.
+
+    sed -i '/en_US.UTF-8 UTF-8/s/^#//g'
+
+Generate the locales:
+
+    locale-gen
+
+Set the `LANG` variable in `/etc/locale.conf`:
+
+    echo "LANG=en_US.UTF-8" >> /etc/locale.conf
+
+##### Network configuration
+
+In this example, the computer hostname is ThinkPad. Replace it with whatever you like.
+
+    echo ThinkPad > /etc/hostname
+
+Add matching entries to `/etc/hosts`:
+
+    echo "127.0.0.1  localhost" >> /etc/hosts
+    echo "::1        localhost" >> /etc/hosts
+    echo ":127.0.1.1 ThinkPad.localdomain  ThinkPad" >> /etc/hosts
+
+##### Set the root password
+
+    passwd
+
+##### Create an initial ramdisk environment
+
+    nano /etc/mkinitcpio.conf
+
+When using the ramdisk environment, it is necessary to take into account LVM, Btrfs support and others.
+
+1. Add `vfat aes_x86_64` in the `MODULES` section.
+
+2. Add `encrypt lvm2 resume` in the `HOOKS` section **before** `filesystems`.
+
+3. Remove `fsck` from the `HOOKS` section: Thus, `systemd` will `fsck` all filesystems having a `fsck` pass number greater than 0 (either from `/etc/fstab` or a user-supplied unit file).
+
+4. Add `btrfs` at the end of `HOOKS`.
+
+To summarize, you must have this in your `MODULES` and `HOOKS` sections:
+
+    MODULES=(vfat aes_x86_64)
+    HOOKS=(base udev autodetect modconf block encrypt lvm2 resume filesystems keyboard btrfs)
+
+Finally, recreate the `initramfs` image:
+
+    mkinitcpio -p linux
+
+### <a name="setup-boot-manager"></a>Setup of the boot manager
+
+Since we have an EFI system and we will probably not use all the features of `GRUB`, we will install `systemd-boot` for our simple UEFI boot manager that executes configured EFI images.
+
+We are going to use `systemd-boot`, previously called gummiboot, for our simple UEFI boot manager that executes configured EFI images.
+
+#### Set the path to the Extended Boot Loader partition
+
+    bootctl --path=/boot install
+
+#### Configuring the loader
+
+    default  arch
+    timeout  0
+    console-mode max
+    editor   no
+
+Small details about the given parameters entered:
+- `default`: default entry to select.
+- `timeout`: menu timeout in second, useful to allow people who have multiple operating systems.
+- `console-mode`: changes UEFI console mode.
+- `editor`: whether to enable the kernel parameters editor or not. Strongly recommended to set this option to `no` to avoid bypass root password and gain root access.
+
+#### Adding the loader
+
+- For AMD processors the microcode updates are available in `linux-firmware`, which is installed as part of the base system.
+
+- For Intel processors, it is necessary to install the `intel-ucode` package and add the line `initrd /intel-ucode.img` as shown below:
+
+    sudo pacman -S intel-ucode
+
+    echo "title   Arch Linux" > /boot/loader/entries/entry.conf
+    echo "linux   /vmlinuz-linux" >> /boot/loader/entries/entry.conf
+    echo "initrd  /intel-ucode.img" >> /boot/loader/entries/entry.conf
+    echo "initrd  /initramfs-linux.img" >> /boot/loader/entries/entry.conf
+    echo "options cryptdevice=UUID=...:lvm:allow-discards root=/dev/mapper/MyVolGroup-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/MyVolGroup-swap quiet rw
+
+Where the `UUID` in `cryptdevice` corresponds to the `UUID` of the encrypted root (for my case: `/dev/nvme0n1p2`), obtained by the `blkid` command:
+    
+    blkid /dev/nvme0n1p2 -s UUID -o value
+
+Small details about the given parameters entered:
+- `title`: operating system name.
+- `linux`: path to `vmlinuz` (statically linked executable file that contains the Linux kernel).
+- `initrd`: path to `initramfs`.
+- `options`: command line options to pass to the EFI program or kernel parameters.
+
+Small details about the options given to the `cryptdevice`:
+- `allow-discards`: enables TRIM support on the SSDs.
+- `rootfstype`: root file system type.
+- `resume`: allows you to resume after suspending the computer from the disk, keeping the swap space intact.
+
+### <a name="reboot"></a>Reboot
+
+Congratulations, we are ready for a first reboot, don't forget to remove installation media:
+
+    exit
+    umount -R /mnt
+    reboot
