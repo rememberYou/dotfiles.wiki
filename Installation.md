@@ -41,7 +41,7 @@ After this installation, you will have the following disk layout:
 
 where only the `ESP` is not encrypted as the bootloader needs to access the `/boot` directory and thus load the initramfs/encryption modules needed to load the rest of the system.
 
-Finally, the `/dev/mapper/lvmvg-root` logical volume will be format in Btrfs and create two sub-volume:
+Finally, the `/dev/mapper/lvmvg-root` logical volume will be format in `Btrfs` and create two sub-volume:
 
 1. `root`
 2. `home`
@@ -348,7 +348,7 @@ Small details on the options given with the `-o` flag:
 - `nosuid`: specifies that the filesystem cannot contain set userid files.
 - `rw`: allows reading and writing.
 - `space_cache`: control the free space cache. This greatly improves performance when reading block group free space into memory.
-- `ssd`: by default, Btrfs will enable or disable SSD allocation heuristics depending on whether a rotational or non-rotational device is in use.
+- `ssd`: by default, `Btrfs` will enable or disable SSD allocation heuristics depending on whether a rotational or non-rotational device is in use.
 
 **NOTE:** some of these options are not useful to you if you don't use an SSD.
 
@@ -419,7 +419,7 @@ Add matching entries to `/etc/hosts`:
 
     nano /etc/mkinitcpio.conf
 
-When using the ramdisk environment, it is necessary to take into account LVM, Btrfs support and others.
+When using the ramdisk environment, it is necessary to take into account LVM, `Btrfs` support and others.
 
 1. Add `vfat aes_x86_64` in the `MODULES` section.
 
