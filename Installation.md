@@ -26,20 +26,25 @@ The main reason for this choice of encryption is that I like to have a key to un
 
 After this installation, you will have the following disk layout:
 ```
-+-----------------------------------------------------------------------+ +----------------+
-| Logical volume 1      | Logical volume 2      | Logical volume 3      | | Boot partition |
-|                       |                       |                       | |                |
-| [SWAP]                | /                     | /home                 | | /boot          |
-|                       |                       |                       | |                |
-| /dev/MyVolGroup/swap  | /dev/MyVolGroup/root  | /dev/MyVolGroup/home  | |                |
-|_ _ _ _ _ _ _ _ _ _ _ _|_ _ _ _ _ _ _ _ _ _ _ _|_ _ _ _ _ _ _ _ _ _ _ _| | (may be on     |
-|                                                                       | | other device)  |
-|                         LUKS2 encrypted partition                     | |                |
-|                           /dev/sda1                                   | | /dev/sdb1      |
-+-----------------------------------------------------------------------+ +----------------+
++----------------------------+ +-------------------------------------------------+
+| EFI system partition (ESP) | | Logical volume 1       | Logical volume 2       |
+|                            | |                        |                        |
+| /boot                      | | [SWAP]                 | /                      |
+|                            | |                        |                        |
+|                            | | /dev/mapper/lvmvg-swap | /dev/mapper/lvmvg-root |
+| (may be on other device)   | |-------------------------------------------------|
+|                            | |                                                 |
+|                            | |            LUKS2 encrypted partition            |
+| /dev/nvme0n1p1             | |                 /dev/nvme0n1p2                  |
++----------------------------+ +-------------------------------------------------+
 ```
 
-where only the `/boot` partition is not encrypted as the bootloader needs to access the `/boot` directory and thus load the `initramfs`/encryption modules needed to load the rest of the system.
+where only the `ESP` is not encrypted as the bootloader needs to access the `/boot` directory and thus load the initramfs/encryption modules needed to load the rest of the system.
+
+Finally, the `/dev/mapper/lvmvg-root` logical volume will be format in Btrfs and create two sub-volume:
+
+1. `root`
+2. `home`
 
 ---
 
@@ -128,7 +133,7 @@ This will allow the SSD to be locked until the next power-up cycle, denying norm
 
     dparm --user-master u --security-set-pass ihateWindows /dev/nvme0n1 security_password="ihateWindows"    
 
-**NOTE:** this password is only temporary because after the secure deletion, the password will be reset to `NULL`.
+**NOTE:** this password is only temporary because after the secure erasure, the password will be reset to `NULL`.
 
 Before going any further, check that the command below displays `enabled`:
 
@@ -191,10 +196,10 @@ Where `/` will be a LVM encrypted partition having a group volume containing a p
 1. `swap`
 2. `root`
 
-Finally, we will format the `root` volume in `Btrfs` and create two sub-volume:
+Finally, as mentioned in the introduction, we will format the `root` volume in `Btrfs` and create two sub-volume:
 
-1. `/mnt/root`
-2. `/mnt/home`
+1. `/root`
+2. `/home`
 
 **NOTE:** according to Theodore Ts'o, principal developer of `ext3` and `ext4` file systems, `ext4` has improved features, it is not a major advance; it uses old technology and is a stop-gap. He adds that `Btrfs` is the best direction because "it offersimprovements in scalability, reliability and ease of management".
 
@@ -279,12 +284,12 @@ LVM is a logical volume manager for the Linux kernel. It is thanks to it that we
 
 #### Add the previously created physical volume to a volume group
     
-    vgcreate MyVolGroup /dev/mapper/cryptlvm
+    vgcreate lvmvg /dev/mapper/cryptlvm
 
 #### Create all the logical volumes on the volume group
 
-    lvcreate -L 24G MyVolGroup -n swap
-    lvcreate -l 100%FREE MyVolGroup -n root
+    lvcreate -L 24G lvmvg -n swap
+    lvcreate -l 100%FREE lvmvg -n root
 
 **NOTE:** to determine the perfect size for your swap memory, refer to this table:
 
@@ -302,12 +307,12 @@ Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/
 As partitions are created, each of them must be formatted with an appropriate file system:
 
     mkfs.fat -F32 /dev/nvme0n1p1
-    mkfs.btrfs -L btrfs /dev/mapper/MyVolGroup-root
+    mkfs.btrfs -L btrfs /dev/mapper/lvmvg-root
 
 Let's do the same for the swap, in addition to enabling devices and files for paging and swapping:
 
-    mkswap /dev/mapper/MyVolGroup-swap
-    swapon /dev/mapper/MyVolGroup-swap
+    mkswap /dev/mapper/lvmvg-swap
+    swapon /dev/mapper/lvmvg-swap
 
 ### <a name="btrfs-subvolumes"></a>Btrfs subvolumes
 
@@ -317,7 +322,7 @@ Subvolumes are part of the filesystem with its own and independent file/director
 
 #### Create Btrfs subvolumes
 
-    mount /dev/mapper/MyVolGroup-root /mnt
+    mount /dev/mapper/lvmvg-root /mnt
     btrfs subvolume create /mnt/root
     btrfs subvolume create /mnt/home
     umount /mnt
@@ -327,8 +332,8 @@ Subvolumes are part of the filesystem with its own and independent file/director
     mkdir /mnt/{boot,home}
 
     SSD_MOUNTS="autodefrag,compress=lzo,discard,inode_cache,noatime,nodev,rw,space_cache,ssd"
-    mount -o subvol=root,$SSD_MOUNTS /dev/mapper/MyVolGroup-root /mnt
-    mount -o subvol=home,$SSD_MOUNTS,nosuid /dev/mapper/MyVolGroup-root /mnt/home
+    mount -o subvol=root,$SSD_MOUNTS /dev/mapper/lvmvg-root /mnt
+    mount -o subvol=home,$SSD_MOUNTS,nosuid /dev/mapper/lvmvg-root /mnt/home
 
     mount -o discard,noatime,nodev,noexec,nosuid,rw /dev/nvme0n1p1 /mnt/boot
 
@@ -469,7 +474,7 @@ echo "title   Arch Linux" > /boot/loader/entries/entry.conf
 echo "linux   /vmlinuz-linux" >> /boot/loader/entries/entry.conf
 echo "initrd  /intel-ucode.img" >> /boot/loader/entries/entry.conf
 echo "initrd  /initramfs-linux.img" >> /boot/loader/entries/entry.conf
-echo "options cryptdevice=UUID=...:lvm:allow-discards root=/dev/mapper/MyVolGroup-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/MyVolGroup-swap quiet rw
+echo "options cryptdevice=UUID=...:lvm:allow-discards root=/dev/mapper/lvmvg-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/lvmvg-swap quiet rw
 ```
 
 Where the `UUID` in `cryptdevice` corresponds to the `UUID` of the encrypted root (for my case: `/dev/nvme0n1p2`), obtained by the `blkid` command:
