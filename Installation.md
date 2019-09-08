@@ -244,7 +244,7 @@ You should have such a partition table:
 
 Now that the partition table is created, all you have to do is write it to the disk by pressing the `w` key.
 
-### <a name="disk-encryption"></a>Setup disk encryption
+### <a name="disk-encryption"></a>Setup the disk encryption
 
 In order to enable disk encryption, we will first create a root LUKS volume, open it and then format it.
 
@@ -269,7 +269,7 @@ The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme
 
 The decrypted container is now available at `/dev/mapper/cryptlvm`.
 
-### <a name="setup-lvm"></a>Setup of the LVM
+### <a name="setup-lvm"></a>Setup the LVM
 
 LVM is a logical volume manager for the Linux kernel. It is thanks to it that we can easily resize our partitions if necessary.
 
