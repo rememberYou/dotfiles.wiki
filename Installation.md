@@ -10,7 +10,7 @@
 <a href="#formatting-fs">Formatting the file systems</a> &mdash;
 <a href="#btrfs-subvolumes">Btrfs subvolumes</a> &mdash;
 <a href="#base-system">Base system</a> <br />
-<a name="setup-boot-manager">Setup of the boot manager</a> &mdash;
+<a href="#setup-boot-manager">Setup of the boot manager</a> &mdash;
 <a href="#reboot">Reboot</a>
 </p>
 
@@ -458,15 +458,17 @@ Small details about the given parameters entered:
 
 - For AMD processors the microcode updates are available in `linux-firmware`, which is installed as part of the base system.
 
-- For Intel processors, it is necessary to install the `intel-ucode` package and add the line `initrd /intel-ucode.img` as shown below:
+- For Intel processors, it is necessary to install the `intel-ucode` package and add the line `initrd /intel ucode.img` as shown below:
 
-    sudo pacman -S intel-ucode
+```
+sudo pacman -S intel-ucode
 
-    echo "title   Arch Linux" > /boot/loader/entries/entry.conf
-    echo "linux   /vmlinuz-linux" >> /boot/loader/entries/entry.conf
-    echo "initrd  /intel-ucode.img" >> /boot/loader/entries/entry.conf
-    echo "initrd  /initramfs-linux.img" >> /boot/loader/entries/entry.conf
-    echo "options cryptdevice=UUID=...:lvm:allow-discards root=/dev/mapper/MyVolGroup-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/MyVolGroup-swap quiet rw
+echo "title   Arch Linux" > /boot/loader/entries/entry.conf
+echo "linux   /vmlinuz-linux" >> /boot/loader/entries/entry.conf
+echo "initrd  /intel-ucode.img" >> /boot/loader/entries/entry.conf
+echo "initrd  /initramfs-linux.img" >> /boot/loader/entries/entry.conf
+echo "options cryptdevice=UUID=...:lvm:allow-discards root=/dev/mapper/MyVolGroup-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/MyVolGroup-swap quiet rw
+```
 
 Where the `UUID` in `cryptdevice` corresponds to the `UUID` of the encrypted root (for my case: `/dev/nvme0n1p2`), obtained by the `blkid` command:
     
