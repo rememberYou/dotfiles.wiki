@@ -5,12 +5,12 @@
 <a href="#before-installation">Before installation</a> &mdash;
 <a href="#secure-erasure">Secure erasure</a> <br />
 <a href="#disk-partitioning">Disk partitioning</a> &mdash;
-<a href="#disk-encryption">Setup disk encryption</a> &mdash;
-<a href="#setup-lvm">Setup of the LVM</a> <br />
+<a href="#disk-encryption">Setup the disk encryption</a> &mdash;
+<a href="#setup-lvm">Setup the LVM</a> <br />
 <a href="#formatting-fs">Formatting the file systems</a> &mdash;
 <a href="#btrfs-subvolumes">Btrfs subvolumes</a> &mdash;
 <a href="#base-system">Base system</a> <br />
-<a href="#setup-boot-manager">Setup of the boot manager</a> &mdash;
+<a href="#setup-boot-manager">Setup the boot manager</a> &mdash;
 <a href="#reboot">Reboot</a>
 </p>
 
@@ -362,6 +362,8 @@ Small details about the given packages to `pacstrap`:
 
 #### Configuration of the system
 
+In this section, we will configure the system base in order to have a decent environment.
+
 ##### Generate an fstab file
 
     genfstab -U /mnt >> /mnt/etc/fstab
@@ -431,7 +433,7 @@ Finally, recreate the `initramfs` image:
 
     mkinitcpio -p linux
 
-### <a name="setup-boot-manager"></a>Setup of the boot manager
+### <a name="setup-boot-manager"></a>Setup the boot manager
 
 Since we have an EFI system and we will probably not use all the features of `GRUB`, we will install `systemd-boot` for our simple UEFI boot manager that executes configured EFI images.
 
@@ -456,9 +458,9 @@ Small details about the given parameters entered:
 
 #### Adding the loader
 
-- For AMD processors the microcode updates are available in `linux-firmware`, which is installed as part of the base system.
-
-- For Intel processors, it is necessary to install the `intel-ucode` package and add the line `initrd /intel ucode.img` as shown below:
+To add the loader, it is necessary to distinguish 2 cases:
+1. For AMD processors the microcode updates are available in `linux-firmware`, which is installed as part of the base system.
+2. For Intel processors, it is necessary to install the `intel-ucode` package and add the line `initrd /intel ucode.img` as shown below:
 
 ```
 sudo pacman -S intel-ucode
