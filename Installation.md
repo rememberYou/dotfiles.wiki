@@ -444,7 +444,7 @@ Since we have an EFI system and we will probably not use all the features of `GR
 
 We are going to use `systemd-boot`, previously called gummiboot, for our simple UEFI boot manager that executes configured EFI images.
 
-#### Set the path to the Extended Boot Loader partition
+#### Install systemd-boot into the EFI system partition
 
     bootctl --path=/boot install
 
