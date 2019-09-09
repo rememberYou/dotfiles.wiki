@@ -440,9 +440,7 @@ Finally, recreate the `initramfs` image:
 
 ### <a name="setup-boot-manager"></a>Setup the boot manager
 
-Since we have an EFI system and we will probably not use all the features of `GRUB`, we will install `systemd-boot` for our simple UEFI boot manager that executes configured EFI images.
-
-We are going to use `systemd-boot`, previously called gummiboot, for our simple UEFI boot manager that executes configured EFI images.
+Since we have an EFI system and we will probably not use all the features of GRUB, we will install `systemd-boot` for our simple UEFI boot manager that executes configured EFI images.
 
 #### Install systemd-boot into the EFI system partition
 
