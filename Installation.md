@@ -446,7 +446,7 @@ We are going to use `systemd-boot`, previously called gummiboot, for our simple 
 
 #### Install systemd-boot into the EFI system partition
 
-    bootctl --path=/boot install
+    bootctl install
 
 #### Configuring the loader
 
