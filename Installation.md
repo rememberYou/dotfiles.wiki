@@ -87,9 +87,17 @@ To do that, checks the following things:
 
 ### <a name="before-installation"></a>Before installation
 
-Before proceeding with the installation of Arch Linux, it is important to check if you have:
--   an Internet access;
+Before proceeding with the installation of Arch Linux, it is important to:
+-   change the console font;
+-   check if you have an Internet access;
 -   booted in UEFI mode or not.
+
+#### Console font
+
+For the grace of your eyes, we will adjust the font of the console:
+
+    pacman -Sy terminus-font --no-confirm
+    setfont ter-v32n
 
 #### Internet access
 
@@ -399,6 +407,10 @@ Set the `LANG` variable in `/etc/locale.conf`:
 
     echo "LANG=en_US.UTF-8" >> /etc/locale.conf
 
+##### Persistent console font
+
+    echo "FONT=ter-132n" >> /etc/vconsole.conf
+
 ##### Network configuration
 
 In this example, the computer hostname is ThinkPad. Replace it with whatever you like.
@@ -448,10 +460,10 @@ Since we have an EFI system and we will probably not use all the features of GRU
 
 #### Configuring the loader
 
-    default  arch
-    timeout  0
-    console-mode max
-    editor   no
+    echo "default  arch" > /boot/loader/loader.conf
+    echo "timeout  0" >> /boot/loader/loader.conf
+    echo "console-mode max" >> /boot/loader/loader.conf
+    echo "editor   no" >> /boot/loader/loader.conf
 
 Small details about the given parameters entered:
 - `default`: default entry to select.
@@ -468,11 +480,11 @@ To add the loader, it is necessary to distinguish 2 cases:
 ```
 sudo pacman -S intel-ucode
 
-echo "title   Arch Linux" > /boot/loader/entries/entry.conf
-echo "linux   /vmlinuz-linux" >> /boot/loader/entries/entry.conf
-echo "initrd  /intel-ucode.img" >> /boot/loader/entries/entry.conf
-echo "initrd  /initramfs-linux.img" >> /boot/loader/entries/entry.conf
-echo "options cryptdevice=UUID=...:lvm:allow-discards root=/dev/mapper/lvmvg-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/lvmvg-swap quiet rw
+echo "title   Arch Linux" > /boot/loader/entries/arch.conf
+echo "linux   /vmlinuz-linux" >> /boot/loader/entries/arch.conf
+echo "initrd  /intel-ucode.img" >> /boot/loader/entries/arch.conf
+echo "initrd  /initramfs-linux.img" >> /boot/loader/entries/arch.conf
+echo "options cryptdevice=UUID=...:lvm:allow-discards root=/dev/mapper/lvmvg-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/lvmvg-swap quiet rw" >> /boot/loader/entries/arch.conf
 ```
 
 Where the `UUID` in `cryptdevice` corresponds to the `UUID` of the encrypted root (for my case: `/dev/nvme0n1p2`), obtained by the `blkid` command:
