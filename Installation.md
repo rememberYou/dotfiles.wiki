@@ -11,7 +11,7 @@
 <a href="#btrfs-subvolumes">Btrfs subvolumes</a> &mdash;
 <a href="#base-system">Base system</a> <br />
 <a href="#setup-boot-manager">Setup the boot manager</a> &mdash;
-<a href="#reboot">Reboot</a>
+<a href="#graphical-environment">Graphical environment</a>
 </p>
 
 ## Installation with LVM on LUKS and Btrfs
@@ -96,7 +96,7 @@ Before proceeding with the installation of Arch Linux, it is important to:
 
 For the grace of your eyes, we will adjust the font of the console:
 
-    pacman -Sy terminus-font --no-confirm
+    pacman -Sy terminus-font
     setfont ter-v32n
 
 #### Internet access
@@ -375,7 +375,7 @@ To update the mirrors, we are going to use 8 threads to select the 200 most rece
 
 #### Installation of the packages onto a given root file system
 
-    pacstrap /mnt base base-devel btrfs-progs dialog wireless_tools wpa_supplicant --no-confirm
+    pacstrap /mnt base base-devel btrfs-progs dialog wireless_tools wpa_supplicant
 
 Small details about the given packages to `pacstrap`:
 - `base` and `base-devel`: package groups which include basic libraries like `gcc` and `linux`.
@@ -513,10 +513,71 @@ Small details about the options given to the `cryptdevice`:
 - `rootfstype`: root file system type.
 - `resume`: allows you to resume after suspending the computer from the disk, keeping the swap space intact.
 
-### <a name="reboot"></a>Reboot
+#### Reboot
 
 Congratulations, we are ready for a first reboot, don't forget to remove installation media:
 
     exit
     umount -R /mnt
     reboot
+
+### <a name="graphical-environment"></a>Graphical environment
+
+The installation of Arch linux being done, this section can be optional for you, since your desires for the GUI are probably different from mine.
+
+However, if you are interested in trying my graphical environment, then this section may be useful for you.
+
+#### Wayland compositor
+
+To do things right to the end, I invite you to adopt [sway](https://github.com/swaywm/sway), an i3-compatible Wayland compositor:
+ 
+    pacman -S sway
+
+Complementary to `sway`, install third-party packages:
+
+    pacman -S grim mako slurp waybar
+
+Small details about third-party packages:
+- `grim`: region selector for a Wayland compositor.
+- `mako`: lightweight notification daemon for a Wayland compositor
+- `slurp`: allows you to take images for a Wayland compositor.
+- `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors.
+
+#### AUR helper
+    
+Unless you want to install all your packages manually, you should use an AUR helper and more specifically [yay](https://github.com/Jguer/yay):
+
+    sudo pacman -S git
+    git clone https://aur.archlinux.org/yay
+    cd yay
+    makepkg -sri
+
+#### Terminal
+
+As a terminal, I use [alacritty](https://github.com/jwilm/alacritty), a cross-platform, GPU-accelerated terminal emulator:
+
+    pacman -S alacritty
+
+#### Text editor
+
+GNU Emacs, of course:
+
+    pacman -S emacs
+
+#### Web browser
+
+For the web browser, I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driven, vim-like browser based on PyQt5:
+
+    pacman -S qutebrowser
+
+#### Install my dotfiles configuration
+
+Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configuration of my dotfiles is easy:
+
+    pacman -S stow
+    git clone https://github.com/rememberYou/dotfiles.git
+    cd dotfiles
+    chmod +x stowsym.sh
+    ./stowsym.sh -i
+    ln -s ~/.config/bash/.bashrc ~
+    ln -s ~/.config/zsh/.zshenv ~
