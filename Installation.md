@@ -553,13 +553,14 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim mako slurp waybar
+    pacman -S grim mako slurp waybar wl-clipboard-git
 
 Small details about third-party packages:
 - `grim`: region selector for a Wayland compositor.
 - `mako`: lightweight notification daemon for a Wayland compositor
 - `slurp`: allows you to take images for a Wayland compositor.
 - `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors.
+- `wl-clipboard-git`: command-line copy/paste utilities for a Wayland compositor.
 
 #### AUR helper
     
