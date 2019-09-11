@@ -362,6 +362,17 @@ Small details on the options given with the `-o` flag:
 
 ### <a name="base-system"></a>Base system
 
+#### Update mirrors
+
+Before changing anything, it is good to make a backup of this file:
+
+    cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.backup
+
+To update the mirrors, we are going to use 8 threads to select the 200 most recently synchronized HTTP or HTTPS mirrors, sort them by download speed, and overwrite the file `/etc/pacman.d/mirrorlist`:
+
+    pacman -S reflector
+    reflector --latest 200 --threads 8 --verbose --protocol http --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+
 #### Installation of the packages onto a given root file system
 
     pacstrap /mnt base base-devel btrfs-progs dialog wireless_tools wpa_supplicant --no-confirm
