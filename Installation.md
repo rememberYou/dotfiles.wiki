@@ -450,7 +450,7 @@ Small details about the given groups to `someone`:
 - `video`: pre-systemd group, to give access to video capture devices.
 - `wheel`: administration group, commonly used to give privileges to perform administrative actions.
 
-Finally, allow users to sometimes have root privileges in order to perform some administrative tasks:
+Finally, allow users to sometimes have `root` privileges in order to perform some administrative tasks:
     
     sudo sed -i '/# %wheel ALL=(ALL) ALL/s/^# //' /etc/sudoers
 
@@ -543,6 +543,8 @@ The installation of Arch linux being done, this section can be optional for you,
 
 However, if you are interested in trying my graphical environment, then this section may be useful for you.
 
+**NOTE:** This section includes the installation of the main base packages I use, and therefore does not include an exhaustive list.
+
 #### Wayland compositor
 
 To do things right to the end, I invite you to adopt [sway](https://github.com/swaywm/sway), an i3-compatible Wayland compositor:
@@ -597,3 +599,22 @@ Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configurati
     ./stowsym.sh -i
     ln -s ~/.config/bash/.bashrc ~
     ln -s ~/.config/zsh/.zshenv ~
+
+#### Time-based job scheduler
+
+For everyday needs, cronie does the job well:
+
+    pacman -S cronie
+
+A good practice is to regularly back up the installed packages, in order to easily reinstall the list of packages during a future reinstallation of your system.
+
+To do this, create the location where you want to make your backups and edit the current `crontab`:
+
+    mkdir -p ~/Backups/packages
+    crontab -e 
+
+where the rules to be added to the crontab are:
+
+    5 */2 * * * /usr/bin/yay -Syuw --noconfirm
+    */50 * * * * echo "$(yay -Qnq)" > ~/Backups/packages/native.list
+    */50 * * * * echo "$(yay -Qmq)" > ~/Backups/packages/foreign.list
