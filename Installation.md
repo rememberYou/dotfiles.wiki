@@ -438,6 +438,22 @@ Add matching entries to `/etc/hosts`:
 
     passwd
 
+##### Create the main user
+
+In order to avoid using `root` all the time, it is important to create your user account with the command below, by replacing `Who Cares` with your full name and `someone` with your username:
+
+    useradd -m -g storage,video,wheel -c 'Who Cares' -s /bin/bash someone
+    passwd someone
+
+Small details about the given groups to `someone`:
+- `storage`: pre-systemd group, to give access to removable drives.
+- `video`: pre-systemd group, to give access to video capture devices.
+- `wheel`: administration group, commonly used to give privileges to perform administrative actions.
+
+Finally, allow users to sometimes have root privileges in order to perform some administrative tasks:
+    
+    sudo sed -i '/# %wheel ALL=(ALL) ALL/s/^# //' /etc/sudoers
+
 ##### Create an initial ramdisk environment
 
     nano /etc/mkinitcpio.conf
