@@ -566,7 +566,7 @@ GNU Emacs, of course:
 
 #### Web browser
 
-For the web browser, I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driven, vim-like browser based on PyQt5:
+I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driven, vim-like browser based on PyQt5:
 
     pacman -S qutebrowser
 
