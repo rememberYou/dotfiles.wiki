@@ -603,7 +603,7 @@ Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configurati
     ln -s ~/.config/bash/.bashrc ~
     ln -s ~/.config/zsh/.zshenv ~
 
-# Media player
+#### Media player
 
 I prefer [mpv](https://mpv.io/) because it has a video output based on OpenGL:
 
