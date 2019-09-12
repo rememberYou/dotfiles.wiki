@@ -591,6 +591,12 @@ I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driv
 
     pacman -S qutebrowser
 
+#### Image manipulation
+
+For what I do, [gimp](https://www.gimp.org/) and [inkscape](https://inkscape.org/), satisfies me:
+   
+    pacman -S gimp inkscape
+
 #### Install my dotfiles configuration
 
 Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configuration of my dotfiles is easy:
@@ -605,7 +611,7 @@ Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configurati
 
 #### Media player
 
-I prefer [mpv](https://mpv.io/) because it has a video output based on OpenGL:
+I prefer [mpv](https://mpv.io/), because it has a video output based on OpenGL:
 
     pacman -S mpv
 
