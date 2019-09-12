@@ -581,7 +581,7 @@ As a terminal, I use [alacritty](https://github.com/jwilm/alacritty), a cross-pl
 
 #### Text editor
 
-GNU Emacs, of course:
+[GNU Emacs](https://www.gnu.org/software/emacs/), of course:
 
     pacman -S emacs
 
@@ -617,7 +617,7 @@ I prefer [mpv](https://mpv.io/), because it has a video output based on OpenGL:
 
 #### RSS/Atom feed reader
 
-Even if I use GNU Emacs, I like to read my RSS/Atom feed with [newsboat](https://github.com/newsboat/newsboat), for its performance:
+Even if I use GNU Emacs, I like to read my RSS/Atom feds with [newsboat](https://github.com/newsboat/newsboat), for its performance:
 
     pacman -S newsboat
 
