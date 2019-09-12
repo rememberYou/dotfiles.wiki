@@ -553,12 +553,14 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim mako slurp waybar wl-clipboard-git
+    pacman -S grim mako slurp swayidle swaylock waybar wl-clipboard-git
 
 Small details about third-party packages:
 - `grim`: region selector for a Wayland compositor.
 - `mako`: lightweight notification daemon for a Wayland compositor
 - `slurp`: allows you to take images for a Wayland compositor.
+- `swayidle`: idle management daemon for a Wayland compositor.
+- `swaylock`: screen locker for a Wayland compositor.
 - `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors.
 - `wl-clipboard-git`: command-line copy/paste utilities for a Wayland compositor.
 
@@ -600,6 +602,18 @@ Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configurati
     ./stowsym.sh -i
     ln -s ~/.config/bash/.bashrc ~
     ln -s ~/.config/zsh/.zshenv ~
+
+# Media player
+
+I prefer [mpv](https://mpv.io/) because it has a video output based on OpenGL:
+
+    pacman -S mpv
+
+#### RSS/Atom feed reader
+
+Even if I use GNU Emacs, I like to read my RSS/Atom feed with [newsboat](https://github.com/newsboat/newsboat), for its performance:
+
+    pacman -S newsboat
 
 #### Time-based job scheduler
 
