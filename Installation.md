@@ -596,6 +596,15 @@ I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driv
 
     pacman -S qutebrowser
 
+#### Network tools
+
+    pacman -S gnome-keyring-query networkmanager-dmenu-git nmap
+
+Small details about third-party packages:
+- `gnome-keyring-query`: provides limited command-line access to the Gnome keyring.
+- `nmap`: utility for network discovery and security auditing.
+- `networkmanager-dmenu`: dmenu for network manager.
+
 #### Image manipulation
 
 For what I do, [gimp](https://www.gimp.org/) and [inkscape](https://inkscape.org/), satisfies me:
