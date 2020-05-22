@@ -558,7 +558,7 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim mako slurp swayidle swaylock waybar wl-clipboard-git
+    pacman -S grim mako slurp swayidle swaylock waybar
 
 Small details about third-party packages:
 - `grim`: region selector for a Wayland compositor.
@@ -567,7 +567,6 @@ Small details about third-party packages:
 - `swayidle`: idle management daemon for a Wayland compositor.
 - `swaylock`: screen locker for a Wayland compositor.
 - `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors.
-- `wl-clipboard-git`: command-line copy/paste utilities for a Wayland compositor.
 
 #### AUR helper
     
@@ -577,6 +576,12 @@ Unless you want to install all your packages manually, you should use an AUR hel
     git clone https://aur.archlinux.org/yay
     cd yay
     makepkg -sri
+
+#### Command-line copy/paste utilities for Wayland
+
+To avoid problems, I recommend using the development version:
+
+    yay -S wl-clipboard-git
 
 #### Terminal
 
