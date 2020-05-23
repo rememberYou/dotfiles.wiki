@@ -196,7 +196,7 @@ Our Arch Linux will have two partitions:
 
 | Mount point | Partition name | Partition type | Bootable flag | Suggested size          |
 | :---------- | :------------- | :------------- | :------------ | :---------------------- |
-| /efi        | /dev/nvme0n1p1 | EFI System     | Yes           | 512 Mo                  |
+| /boot       | /dev/nvme0n1p1 | EFI System     | Yes           | 512 Mo                  |
 | /           | /dev/nvme0n1p2 | Linux LVM      | No            | Remainder of the device |
 
 Where `/` will be a LVM encrypted partition having a group volume containing a physical volume and two logical volumes:
