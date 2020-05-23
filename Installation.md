@@ -209,7 +209,7 @@ Finally, as mentioned in the introduction, we will format the `root` volume in `
 1. `/root`
 2. `/home`
 
-**NOTE:** according to Theodore Ts'o, principal developer of `ext3` and `ext4` file systems, `ext4` has improved features, it is not a major advance; it uses old technology and is a stop-gap. He adds that `Btrfs` is the best direction because "it offersimprovements in scalability, reliability and ease of management".
+**NOTE:** according to Theodore Ts'o, principal developer of `ext3` and `ext4` file systems, `ext4` has improved features, it is not a major advance; it uses old technology and is a stop-gap. He adds that `Btrfs` is the best direction because "it offers improvements in scalability, reliability and ease of management".
 
 Without going into details, `Btrfs` is stable, allows for better data compression, easily handles snapshots and RAIDs.
 
