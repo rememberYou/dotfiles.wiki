@@ -465,7 +465,7 @@ Finally, allow users to sometimes have `root` privileges in order to perform som
 
 When using the ramdisk environment, it is necessary to take into account LVM, `Btrfs` support and others.
 
-1. Add `vfat aes_x86_64` in the `MODULES` section.
+1. Add `vfat` in the `MODULES` section.
 
 2. Add `encrypt lvm2 resume` in the `HOOKS` section **before** `filesystems`.
 
@@ -475,7 +475,7 @@ When using the ramdisk environment, it is necessary to take into account LVM, `B
 
 To summarize, you must have this in your `MODULES` and `HOOKS` sections:
 
-    MODULES=(vfat aes_x86_64)
+    MODULES=(vfat)
     HOOKS=(base udev autodetect modconf block encrypt lvm2 resume filesystems keyboard btrfs)
 
 Finally, recreate the `initramfs` image:
