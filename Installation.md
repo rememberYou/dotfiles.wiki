@@ -113,6 +113,12 @@ To find out if you started in UEFI mode (recommended), simply check that the fol
 
     efivar -l
 
+#### System clock
+
+Let's enable automatic time synchronization with the remote NTP server:
+
+    timedatectl set-ntp true
+
 ### <a name="secure-erasure"></a>Secure erasure
 
 Before the disk partitioning we need to avoid cryptographic attacks or unwanted file recovery. This is done by performing a secure erasure from the disk by overwriting the entire drive with random data. 
@@ -131,33 +137,15 @@ Since I use a Lenovo ThinkPad, I have a different name for the SSD:
 
 Replace `/dev/nvme0n1` with your SSD name.
 
-##### Make sure the drive security is not frozen:
+To achieve a SSD memory cell clearing, `hdparms` utility only works for devices that understand the ATA protocol (cf. [documentation](https://wiki.archlinux.org/index.php/Solid_state_drive/Memory_cell_clearing)). So, if like me, you have a NVMe SSD, then you need to install `nvme-cli`:
 
-    hdparm -I /dev/nvme0n1 | grep frozen
+     sudo pacman -S nvme-cli
 
-If it is indicated `non frozen`, then you can continue. Otherwise, I invite you to read the [documentation](https://wiki.archlinux.org/index.php/Solid_state_drive/Memory_cell_clearing) and resolve this issue before going any further.
+#### Format namespace with new block format
 
-##### Enable security by setting a user password
+     sudo nvme format -s 1 /dev/nvme0n1
 
-This will allow the SSD to be locked until the next power-up cycle, denying normal access until it is unlocked with the correct password:
-
-    dparm --user-master u --security-set-pass ihateWindows /dev/nvme0n1 security_password="ihateWindows"    
-
-**NOTE:** this password is only temporary because after the secure erasure, the password will be reset to `NULL`.
-
-Before going any further, check that the command below displays `enabled`:
-
-    hdparm -I /dev/nvme0n1
-
-##### Issue the ATA Secure Erase command:
-
-Let's notify the SSD's BIOS to perform its secure erase:
-
-    dparm --user-master u --security-erase ihateWindows /dev/nvme0n1
-
-Finally, after a successful deletion, the security of the SSD must be automatically disabled . the command below must displays `enabled`:
-
-    hdparm -I /dev/nvme0n1
+Replace `/dev/nvme0n1` with your SSD name.
 
 #### <a name="wipe-empty-disk"></a>Wipe on an empty disk 
 
@@ -567,6 +555,7 @@ Unless you want to install all your packages manually, you should use an AUR hel
     git clone https://aur.archlinux.org/yay
     cd yay
     makepkg -sri
+    cd .. && rm -r yay
 
 #### Command-line copy/paste utilities for Wayland
 
@@ -579,6 +568,16 @@ To avoid problems, I recommend using the development version:
 As a terminal, I use [alacritty](https://github.com/jwilm/alacritty), a cross-platform, GPU-accelerated terminal emulator:
 
     pacman -S alacritty
+
+#### Shell
+
+For the Shell, I like to use ZSH for its many features:
+
+    pacman -S zsh zsh-completions
+
+Regarding configuration management and zsh plugins, [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) is recommended:
+
+    sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 
 #### Text editor
 
@@ -616,14 +615,26 @@ Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configurati
     cd dotfiles
     chmod +x stowsym.sh
     ./stowsym.sh -i
-    ln -s ~/.config/bash/.bashrc ~
-    ln -s ~/.config/zsh/.zshenv ~
+    ln -sf ~/.config/bash/.bashrc ~
+    ln -sf ~/.config/zsh/zshenv ~/.zshenv
 
 #### Media player
 
 I prefer [mpv](https://mpv.io/), because it has a video output based on OpenGL:
 
     pacman -S mpv
+
+#### Keymap
+
+If like me you need to write French on a qwerty keyboard, then `xkb-qwerty-fr` allows you to provide a French qwerty keymap:
+
+    yay -S xkb-qwerty-fr
+
+#### Icons
+
+Managing icons can be a real mess. That's why I recommend installing the [Nerd Fonts](https://www.nerdfonts.com/) which have a large collection of icons:
+
+    yay -S nerd-fonts-complete
 
 #### RSS/Atom feed reader
 
