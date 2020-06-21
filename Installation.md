@@ -27,11 +27,11 @@ The main reason for this choice of encryption is that I like to have a key to un
 After this installation, you will have the following disk layout:
 ```
 +----------------------------+ +-------------------------------------------------+
-| EFI system partition (ESP) | | Logical volume 1       | Logical volume 2       |
-|                            | |                        |                        |
-| /boot                      | | [SWAP]                 | /                      |
-|                            | |                        |                        |
-|                            | | /dev/mapper/lvmvg-swap | /dev/mapper/lvmvg-root |
+| EFI system partition (ESP) | |                 Logical volume                  |
+|                            | |                                                 |
+| /boot                      | |                       /                         |
+|                            | |                                                 |
+|                            | |             /dev/mapper/lvmvg-root              |
 | (may be on other device)   | |-------------------------------------------------|
 |                            | |                                                 |
 |                            | |            LUKS2 encrypted partition            |
@@ -40,6 +40,8 @@ After this installation, you will have the following disk layout:
 ```
 
 where only the `ESP` is not encrypted as the bootloader needs to access the `/boot` directory and thus load the initramfs/encryption modules needed to load the rest of the system.
+
+**NOTE:** within the encrypted partition, we will use a swap file, so that we can easily size and delete it on the fly.
 
 Finally, the `/dev/mapper/lvmvg-root` logical volume will be format in `Btrfs` and create two sub-volume:
 
@@ -199,10 +201,7 @@ Our Arch Linux will have two partitions:
 | /boot       | /dev/nvme0n1p1 | EFI System     | Yes           | 512 Mo                  |
 | /           | /dev/nvme0n1p2 | Linux LVM      | No            | Remainder of the device |
 
-Where `/` will be a LVM encrypted partition having a group volume containing a physical volume and two logical volumes:
-
-1. `swap`
-2. `root`
+Where `/` will be a LVM encrypted partition having a group volume containing a physical volume and `root` as a logical volume.
 
 Finally, as mentioned in the introduction, we will format the `root` volume in `Btrfs` and create two sub-volume:
 
@@ -329,16 +328,16 @@ Subvolumes are part of the filesystem with its own and independent file/director
     mount -o discard,noatime,nodev,noexec,nosuid,rw /dev/nvme0n1p1 /mnt/boot
 
 Small details on the options given with the `-o` flag:
-- `autodefrag`: enable automatic file defragmentation for small random writes in files with a maximum file size of 64K.
-- `compress=lzo`: compresses files with the lzo type which is a lossless data compression algorithm that is focused on decompression speed.
-- `discard`: enable discarding of freed file blocks using TRIM operation (useful for SSD devices).
-- `inode_cache`: enable free inode number caching (may cause an overflow problem when the free space checksums do not match one page).
-- `noatime`: allows measurable performance gains by eliminating the need for the system to write to the file system for files that are simply read.
-- `nodev`: disallows creating and accessing device nodes (used in particular for special files in /dev).
-- `noexec`: does not allow the execution of executable binaries in the mounted file system.
-- `nosuid`: specifies that the filesystem cannot contain set userid files.
-- `rw`: allows reading and writing.
-- `space_cache`: control the free space cache. This greatly improves performance when reading block group free space into memory.
+- `autodefrag`: enable automatic file defragmentation for small random writes in files with a maximum file size of 64K;
+- `compress=lzo`: compresses files with the lzo type which is a lossless data compression algorithm that is focused on decompression speed;
+- `discard`: enable discarding of freed file blocks using TRIM operation (useful for SSD devices);
+- `inode_cache`: enable free inode number caching (may cause an overflow problem when the free space checksums do not match one page);
+- `noatime`: allows measurable performance gains by eliminating the need for the system to write to the file system for files that are simply read;
+- `nodev`: disallows creating and accessing device nodes (used in particular for special files in /dev);
+- `noexec`: does not allow the execution of executable binaries in the mounted file system;
+- `nosuid`: specifies that the filesystem cannot contain set userid files;
+- `rw`: allows reading and writing;
+- `space_cache`: control the free space cache. This greatly improves performance when reading block group free space into memory;
 - `ssd`: by default, `Btrfs` will enable or disable SSD allocation heuristics depending on whether a rotational or non-rotational device is in use.
 
 **NOTE:** some of these options are not useful to you if you don't use an SSD.
@@ -361,10 +360,10 @@ To update the mirrors, we are going to use 8 threads to select the 200 most rece
     pacstrap /mnt base base-devel btrfs-progs dialog wireless_tools wpa_supplicant
 
 Small details about the given packages to `pacstrap`:
-- `base` and `base-devel`: package groups which include basic libraries like `gcc` and `linux`.
-- `btrfs-progs`: userspace utilities to manage btrfs filesystems.
-- `dialog`: tool to display dialog boxes from shell scripts (useful for `wifi-menu`).
-- `wireless_tools`: tools allowing to manipulate the Wireless Extensions.
+- `base` and `base-devel`: package groups which include basic libraries like `gcc` and `linux`;
+- `btrfs-progs`: userspace utilities to manage btrfs filesystems;
+- `dialog`: tool to display dialog boxes from shell scripts (useful for `wifi-menu`);
+- `wireless_tools`: tools allowing to manipulate the Wireless Extensions;
 - `wpa_supplicant`: support for WEP, WPA and WPA2.
 
 #### Configuration of the system
@@ -421,6 +420,7 @@ Install and enable network management daemon:
 
     # sudo pacman -S networkmanager
     # systemctl enable NetworkManager
+    # Issue with display on sway
 
 In this example, the computer hostname is ThinkPad. Replace it with whatever you like.
 
@@ -444,8 +444,8 @@ In order to avoid using `root` all the time, it is important to create your user
     passwd someone
 
 Small details about the given groups to `someone`:
-- `storage`: pre-systemd group, to give access to removable drives.
-- `video`: pre-systemd group, to give access to video capture devices.
+- `storage`: pre-systemd group, to give access to removable drives;
+- `video`: pre-systemd group, to give access to video capture devices;
 - `wheel`: administration group, commonly used to give privileges to perform administrative actions.
 
 Finally, allow users to sometimes have `root` privileges in order to perform some administrative tasks:
@@ -491,9 +491,9 @@ Since we have an EFI system and we will probably not use all the features of GRU
     echo "editor   no" >> /boot/loader/loader.conf
 
 Small details about the given parameters entered:
-- `default`: default entry to select.
-- `timeout`: menu timeout in second, useful to allow people who have multiple operating systems.
-- `console-mode`: changes UEFI console mode.
+- `default`: default entry to select;
+- `timeout`: menu timeout in second, useful to allow people who have multiple operating systems;
+- `console-mode`: changes UEFI console mode;
 - `editor`: whether to enable the kernel parameters editor or not. Strongly recommended to set this option to `no` to avoid bypass root password and gain root access.
 
 #### Adding the loader
@@ -515,14 +515,14 @@ echo "options cryptdevice=UUID=$(blkid /dev/nvme0n1p2 -s UUID -o value):lvm:allo
 Where the `<UUID>` in `cryptdevice` corresponds to the `UUID` of the encrypted root (e.g. `/dev/nvme0n1p2`).
 
 Small details about the given parameters entered:
-- `title`: operating system name.
-- `linux`: path to `vmlinuz` (statically linked executable file that contains the Linux kernel).
-- `initrd`: path to `initramfs`.
+- `title`: operating system name;
+- `linux`: path to `vmlinuz` (statically linked executable file that contains the Linux kernel);
+- `initrd`: path to `initramfs`;
 - `options`: command line options to pass to the EFI program or kernel parameters.
 
 Small details about the options given to the `cryptdevice`:
-- `allow-discards`: enables TRIM support on the SSDs.
-- `rootfstype`: root file system type.
+- `allow-discards`: enables TRIM support on the SSDs;
+- `rootfstype`: root file system type;
 - `resume`: allows you to resume after suspending the computer from the disk, keeping the swap space intact.
 
 #### Reboot
