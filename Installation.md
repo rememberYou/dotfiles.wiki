@@ -407,9 +407,8 @@ Set the `LANG` variable in `/etc/locale.conf`:
 
 Install and enable network management daemon:
 
-    # sudo pacman -S networkmanager
-    # systemctl enable NetworkManager
-    # Issue with display on sway
+    sudo pacman -S networkmanager
+    systemctl enable NetworkManager    
 
 In this example, the computer hostname is ThinkPad. Replace it with whatever you like.
 
