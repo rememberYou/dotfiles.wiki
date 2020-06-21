@@ -345,7 +345,7 @@ To update the mirrors, we are going to use 8 threads to select the 200 most rece
 
 #### Installation of the packages onto a given root file system
 
-    pacstrap /mnt base btrfs-progs dialog linux linux-firmware wireless_tools wpa_supplicant
+    pacstrap /mnt base btrfs-progs dialog linux linux-firmware wpa_supplicant
 
 Small details about the given packages to `pacstrap`:
 - `base`: package groups which include basic libraries like `gcc` and `linux`;
@@ -353,7 +353,6 @@ Small details about the given packages to `pacstrap`:
 - `dialog`: tool to display dialog boxes from shell scripts (useful for `wifi-menu`);
 - `linux`: the kernel;
 - `linux-firmware`: the firmware;
-- `wireless_tools`: tools allowing to manipulate the Wireless Extensions;
 - `wpa_supplicant`: support for WEP, WPA and WPA2.
 
 #### Configuration of the system
