@@ -537,14 +537,15 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim mako slurp swayidle swaylock waybar
+    pacman -S grim light mako slurp swayidle swaylock waybar
 
 Small details about third-party packages:
-- `grim`: region selector for a Wayland compositor.
-- `mako`: lightweight notification daemon for a Wayland compositor
-- `slurp`: allows you to take images for a Wayland compositor.
-- `swayidle`: idle management daemon for a Wayland compositor.
-- `swaylock`: screen locker for a Wayland compositor.
+- `grim`: region selector for a Wayland compositor;
+- `light`: control backlights;
+- `mako`: lightweight notification daemon for a Wayland compositor;
+- `slurp`: allows you to take images for a Wayland compositor;
+- `swayidle`: idle management daemon for a Wayland compositor;
+- `swaylock`: screen locker for a Wayland compositor;
 - `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors.
 
 #### AUR helper
