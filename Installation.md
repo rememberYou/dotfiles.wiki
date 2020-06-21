@@ -367,25 +367,41 @@ In this section, we will configure the system base in order to have a decent env
 
     arch-chroot /mnt
 
-##### Create the Swap file
+##### Create the swap file
+
+To create the swap file, we will create a zero length file, set the `No_COW` attribute and make sure compression is disabled:
 
     truncate -s 0 /swapfile
     chattr +C /swapfile
     btrfs property set /swapfile compression none
-    dd if=/dev/zero of=/swapfile bs=1M count=512 status=progress
-    chmod 600 /swapfile
-    mkswap /swapfile
-    swapon /swapfile
 
-**NOTE:** to determine the perfect size for your swap memory, refer to this table:
+To determine the perfect size for your swap memory, refer to this table:
 
 | RAM          | Recommended swap space              | Recommended swap space for hibernation  |
 | :----------: | :---------------------------------: | :-------------------------------------: |
-| < 2 GB       | 2 * RAM                             | 3 * RAM                                 |
-| 8 GB - 64 GB | (4 GB - 0.5 GB) * the amount of RAM | 1.5 * RAM                               |
+| ⩽ 2 GB       | 2 * RAM                             | 3 * RAM                                 |
+| 2 GB - 8 GB  | RAM                                 | 2 * RAM                                 |
+| 8 GB - 64 GB | ≥ 4GB                               | 1.5 * RAM                               |
 | > 64 GB      | ≥ 4GB                               | hibernation not recommended             |
 
-Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86).
+Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-swapspace).
+
+As I've got 16 GB of RAM, I will use a swap file of 24G:
+
+    dd if=/dev/zero of=/swapfile bs=1 count=0 seek=24G status=progress
+
+Set the permissions for the file (a world-readable swap file is a huge local vulnerability):
+
+    chmod 600 /swapfile
+
+Format the `/swapfile` file to swap and activate it:
+
+    mkswap /swapfile
+    swapon /swapfile
+
+Finally, add an entry for the swap file in the fstab:
+
+    sudo echo "/swapfile none swap defaults 0 0" >> /etc/fstab
 
 ##### Set the time zone
 
