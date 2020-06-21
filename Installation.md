@@ -105,7 +105,7 @@ For the grace of your eyes, we will adjust the font of the console:
 
 To verify that your system has Internet access, you can check it by pinging to any site (_e.g._ Google):
 
-    ping -c 3 www.google.com
+    ping -c 3 google.com
 
 #### Boot mode
 
