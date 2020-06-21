@@ -226,16 +226,16 @@ Let's select our disk to build the table:
 Then, create a new empty GTP partition table by pressing the `o` key.
 
 #### EFI
-
+    n
     Partition number (1-128, default 1):
     First sector (2048-2000409230, default = 2048) or {+-}size{KMGTP}:
-    Last sector (2048-2000409230, default = 2000409230) or {+-}size{KMGTP}: 512M
+    Last sector (2048-2000409230, default = 2000409230) or {+-}size{KMGTP}: +512M
     Current type is'Linux filesystem'
     Hex code or GUID (L to show codes, Enter = 8300): ef00
     Changed type of partition to 'EFI System'
 
 #### /
-
+    n
     Partition number (2-128, default 2):
     First sector (1050624-2000409230, default = 1050624) or {+-}size{KMGTP}:
     Last sector (1050624-2000409230, default = 2000409230) or {+-}size{KMGTP}:
@@ -267,7 +267,7 @@ To keep it short, LUKS is a container format that will be used to encrypt contai
 
 To encrypt our `/` partition, we will use the `cryptsetup` tool:
 
-    cryptsetup --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2
+    cryptsetup --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2 --type luks2
     Are you sure? YES
     Enter passphrase (twice)
 
@@ -277,7 +277,7 @@ To encrypt our `/` partition, we will use the `cryptsetup` tool:
 
 The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme0n1p2` disk and name it `cryptlvm`:
 
-    cryptsetup luksOpen /dev/nvme0n1p2 cryptlvm
+    cryptsetup open /dev/nvme0n1p2 cryptlvm --type luks2
     Enter passphrase
 
 The decrypted container is now available at `/dev/mapper/cryptlvm`.
@@ -294,21 +294,9 @@ LVM is a logical volume manager for the Linux kernel. It is thanks to it that we
     
     vgcreate lvmvg /dev/mapper/cryptlvm
 
-#### Create all the logical volumes on the volume group
+#### Create the root logical volume on the volume group
 
-    lvcreate -L 24G lvmvg -n swap
     lvcreate -l 100%FREE lvmvg -n root
-
-**NOTE:** to determine the perfect size for your swap memory, refer to this table:
-
-| RAM          | Recommended swap space              | Recommended swap space for hibernation |
-| :----------- | :-------------------------------    | :------------------------------------- |
-| < 2 GB       | 2 * RAM                             | 3 * RAM                                |
-| 2 GB - 8 GB  | RAM                                 | 2 * RAM                                |
-| 8 GB - 64 GB | (4 GB - 0.5 GB) * the amount of RAM | 1.5 * RAM                              |
-| > 64 GB      | ≥ 4GB                               | hibernation not recommended            |
-
-Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86).
 
 ### <a name="formatting-fs"></a>Formatting the file systems
 
@@ -316,11 +304,6 @@ As partitions are created, each of them must be formatted with an appropriate fi
 
     mkfs.fat -F32 /dev/nvme0n1p1
     mkfs.btrfs -L btrfs /dev/mapper/lvmvg-root
-
-Let's do the same for the swap, in addition to enabling devices and files for paging and swapping:
-
-    mkswap /dev/mapper/lvmvg-swap
-    swapon /dev/mapper/lvmvg-swap
 
 ### <a name="btrfs-subvolumes"></a>Btrfs subvolumes
 
@@ -366,7 +349,7 @@ Small details on the options given with the `-o` flag:
 
 Before changing anything, it is good to make a backup of this file:
 
-    cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.backup
+    cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bk
 
 To update the mirrors, we are going to use 8 threads to select the 200 most recently synchronized HTTP or HTTPS mirrors, sort them by download speed, and overwrite the file `/etc/pacman.d/mirrorlist`:
 
@@ -396,6 +379,16 @@ In this section, we will configure the system base in order to have a decent env
 
     arch-chroot /mnt
 
+##### Create the Swap file
+
+    truncate -s 0 /swapfile
+    chattr +C /swapfile
+    btrfs property set /swapfile compression none
+    dd if=/dev/zero of=/swapfile bs=1M count=512 status=progress
+    chmod 600 /swapfile
+    mkswap /swapfile
+    swapon /swapfile
+
 ##### Set the time zone
 
     ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
@@ -408,7 +401,7 @@ Generate `/etc/adjtime`:
 
 Replace `en_US` by your location in the next command and execute it.
 
-    sed -i '/en_US.UTF-8 UTF-8/s/^#//g'
+    sed -i '/en_US.UTF-8 UTF-8/s/^#//g' /etc/locale.gen
 
 Generate the locales:
 
@@ -426,8 +419,8 @@ Set the `LANG` variable in `/etc/locale.conf`:
 
 Install and enable network management daemon:
 
-    sudo pacman -S networkmanager
-    systemctl enable NetworkManager
+    # sudo pacman -S networkmanager
+    # systemctl enable NetworkManager
 
 In this example, the computer hostname is ThinkPad. Replace it with whatever you like.
 
@@ -447,7 +440,7 @@ Add matching entries to `/etc/hosts`:
 
 In order to avoid using `root` all the time, it is important to create your user account with the command below, by replacing `Who Cares` with your full name and `someone` with your username:
 
-    useradd -m -g storage,video,wheel -c 'Who Cares' -s /bin/bash someone
+    useradd -m -G storage,video,wheel -c 'Who Cares' -s /bin/bash someone
     passwd someone
 
 Small details about the given groups to `someone`:
@@ -516,12 +509,10 @@ echo "title   Arch Linux" > /boot/loader/entries/arch.conf
 echo "linux   /vmlinuz-linux" >> /boot/loader/entries/arch.conf
 echo "initrd  /intel-ucode.img" >> /boot/loader/entries/arch.conf
 echo "initrd  /initramfs-linux.img" >> /boot/loader/entries/arch.conf
-echo "options cryptdevice=UUID=<UUID>:lvm:allow-discards root=/dev/mapper/lvmvg-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/lvmvg-swap quiet splash rw" >> /boot/loader/entries/arch.conf
+echo "options cryptdevice=UUID=$(blkid /dev/nvme0n1p2 -s UUID -o value):lvm:allow-discards root=/dev/mapper/lvmvg-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/lvmvg-root resume_offset=$(filefrag -v /swapfile | sed '4q;d' | awk '{print $4}' | cut -d'.' -f1) quiet splash rw" >> /boot/loader/entries/arch.conf
 ```
 
-Where the `<UUID>` in `cryptdevice` corresponds to the `UUID` of the encrypted root (for my case: `/dev/nvme0n1p2`), obtained by the `blkid` command:
-    
-    blkid /dev/nvme0n1p2 -s UUID -o value
+Where the `<UUID>` in `cryptdevice` corresponds to the `UUID` of the encrypted root (e.g. `/dev/nvme0n1p2`).
 
 Small details about the given parameters entered:
 - `title`: operating system name.
