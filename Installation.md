@@ -632,6 +632,21 @@ If like me you need to write French on a qwerty keyboard, then `xkb-qwerty-fr` a
 
     yay -S xkb-qwerty-fr
 
+#### Printer
+
+Firstly, install `cups`, the standards-based, open source printing system:
+    
+    yay -S cups
+    
+Then, enable and start the service:
+   
+    systemctl enable org.cups.cupsd.service
+    systemctl start org.cups.cupsd.service
+
+Finally, install the CUPS driver for your printer (e.g. Brother MFC-J4710DW):
+
+    yay -S brother-mfc-j4710dw 
+
 #### Icons
 
 Managing icons can be a real mess. That's why I recommend installing the [Nerd Fonts](https://www.nerdfonts.com/) which have a large collection of icons:
