@@ -537,7 +537,7 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim light mako redshift-wlr-gamma-control-git slurp swayidle swaylock waybar wf-recorder
+    pacman -S grim light mako redshift-wlr-gamma-control-git slurp swayidle swaylock waybar wofi wf-recorder
 
 Small details about third-party packages:
 - `grim`: region selector for a Wayland compositor;
@@ -548,6 +548,7 @@ Small details about third-party packages:
 - `swayidle`: idle management daemon for a Wayland compositor;
 - `swaylock`: screen locker for a Wayland compositor;
 - `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors;
+- `wofi`: Program launcher for a Wayland compositor;
 - `wf-recorder`: screen recorder for Wlroots based compositors.
 
 #### AUR helper
@@ -602,6 +603,10 @@ Small details about third-party packages:
 - `gnome-keyring-query`: provides limited command-line access to the Gnome keyring.
 - `nmap`: utility for network discovery and security auditing.
 - `networkmanager-dmenu`: dmenu for network manager.
+
+#### NTFS
+
+   pacman -S ntfs-3g
 
 #### Image manipulation
 
