@@ -645,6 +645,20 @@ Finally, install the CUPS driver for your printer (e.g. Brother MFC-J4710DW):
 
     yay -S brother-mfc-j4710dw 
 
+#### Sound System
+
+Let's use ALSA to manage device drivers and lowest-level support for audio hardware:
+
+    sudo pacman -S alsa-utils
+
+In order to be able to manage several simultaneous inputs, and to allow networked audio, let's install PulseAudio as a sound server:
+
+    sudo pacman -S pulseaudio
+
+Finally, let's install audacity in case we need to do sound processing:
+
+    sudo pacman -S audacity
+
 #### Icons
 
 Managing icons can be a real mess. That's why I recommend installing the [Nerd Fonts](https://www.nerdfonts.com/) which have a large collection of icons:
