@@ -137,7 +137,7 @@ Since I use a Lenovo ThinkPad, I have a different name for the SSD:
 
 Replace `/dev/nvme0n1` with your SSD name.
 
-To achieve a SSD memory cell clearing, `hdparms` utility only works for devices that understand the ATA protocol (cf. [documentation](https://wiki.archlinux.org/index.php/Solid_state_drive/Memory_cell_clearing)). So, if like me, you have a NVMe SSD, then you need to install `nvme-cli`:
+To achieve a SSD memory cell clearing, `hdparms` utility only works for devices that understand the ATA protocol (cf. [Arch Wiki](https://wiki.archlinux.org/index.php/Solid_state_drive/Memory_cell_clearing)). So, if like me, you have a NVMe SSD, then you need to install `nvme-cli`:
 
      sudo pacman -S nvme-cli
 
@@ -376,6 +376,16 @@ In this section, we will configure the system base in order to have a decent env
     chmod 600 /swapfile
     mkswap /swapfile
     swapon /swapfile
+
+**NOTE:** to determine the perfect size for your swap memory, refer to this table:
+
+| RAM          | Recommended swap space              | Recommended swap space for hibernation  |
+| :----------: | :---------------------------------: | :-------------------------------------: |
+| < 2 GB       | 2 * RAM                             | 3 * RAM                                 |
+| 8 GB - 64 GB | (4 GB - 0.5 GB) * the amount of RAM | 1.5 * RAM                               |
+| > 64 GB      | ≥ 4GB                               | hibernation not recommended             |
+
+Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-disk-partitioning-setup-x86#sect-recommended-partitioning-scheme-x86).
 
 ##### Set the time zone
 
