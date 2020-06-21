@@ -537,13 +537,13 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim light mako redshift-wayland-git slurp swayidle swaylock waybar
+    pacman -S grim light mako redshift-wlr-gamma-control-git slurp swayidle swaylock waybar
 
 Small details about third-party packages:
 - `grim`: region selector for a Wayland compositor;
 - `light`: control backlights;
 - `mako`: lightweight notification daemon for a Wayland compositor;
-- `redshift-wayland-git`: adjusts the color temperature for Wayland;
+- `redshift-wlr-gamma-control-git`: adjusts the color temperature for Wayland;
 - `slurp`: allows you to take images for a Wayland compositor;
 - `swayidle`: idle management daemon for a Wayland compositor;
 - `swaylock`: screen locker for a Wayland compositor;
