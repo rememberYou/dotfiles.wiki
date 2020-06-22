@@ -736,6 +736,10 @@ Finally, enable and activate the service:
     systemctl --user enable psd
     systemctl --user start psd
 
+Automatically enable colors for `pacman` and `yay` output on a tty:
+
+    sudo sed -i 's/#Color/Color/' /etc/pacman.conf
+
 #### Battery
 
 In order to improve the service life of the lithium battery, we will only allow charging and discharging thresholds.
