@@ -738,6 +738,22 @@ Finally, enable and activate the service:
     systemctl --user enable psd
     systemctl --user start psd
 
+#### Battery
+
+In order to improve the service life of the lithium battery, we will only allow charging and discharging thresholds.
+
+If you've got a recent ThinkPad, check if your laptop is [compatible](https://github.com/teleshoes/tpacpi-bat/wiki/Supported-Hardware) with `tpacpi-bat`. If so, let's install the package:
+
+    pacman -S tpacpi-bat
+
+To start loading, when it is less than 75% of its maximum capacity:
+
+    sudo tpacpi-bat -v -s startThreshold 0 75
+
+To stop loading when it is at 85% of its maximum capacity:
+
+    sudo tpacpi-bat -v -s stopThreshold 0 85
+
 #### Time-based job scheduler
 
 For everyday needs, cronie does the job well:
