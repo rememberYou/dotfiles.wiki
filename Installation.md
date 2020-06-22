@@ -743,6 +743,8 @@ Automatically enable colors for `pacman` and `yay` output on a tty:
 
     sudo sed -i 's/#Color/Color/' /etc/pacman.conf
 
+To automatically update mirrors, create a service and a timer (cf. [Arch Wiki](https://wiki.archlinux.org/index.php/Reflector))
+
 #### Battery
 
 In order to improve the service life of the lithium battery, we will only allow charging and discharging thresholds.
