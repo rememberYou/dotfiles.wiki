@@ -375,20 +375,9 @@ To create the swap file, we will create a zero length file, set the `No_COW` att
     chattr +C /swapfile
     btrfs property set /swapfile compression none
 
-To determine the perfect size for your swap memory, refer to this table:
-
-| RAM          | Recommended swap space              | Recommended swap space for hibernation  |
-| :----------: | :---------------------------------: | :-------------------------------------: |
-| ⩽ 2 GB       | 2 * RAM                             | 3 * RAM                                 |
-| 2 GB - 8 GB  | RAM                                 | 2 * RAM                                 |
-| 8 GB - 64 GB | ≥ 4GB                               | 1.5 * RAM                               |
-| > 64 GB      | ≥ 4GB                               | hibernation not recommended             |
-
-Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-swapspace).
-
-As I've got 16 GB of RAM, I will use a swap file of 24G:
+Despite [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-swapspace), I recommend 4-8GB for the size of the swap file because I don't intend to use hibernation (suspend-to-disk):
     
-    dd if=/dev/zero of=/swapfile bs=1M count=24576 status=progress && sync
+    dd if=/dev/zero of=/swapfile bs=1M count=8192 status=progress && sync
 
 Set the permissions for the file (a world-readable swap file is a huge local vulnerability):
 
