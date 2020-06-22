@@ -737,6 +737,8 @@ Finally, enable and activate the service:
     systemctl --user enable psd
     systemctl --user start psd
 
+#### Pacman
+
 Automatically enable colors for `pacman` and `yay` output on a tty:
 
     sudo sed -i 's/#Color/Color/' /etc/pacman.conf
