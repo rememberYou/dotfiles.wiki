@@ -723,6 +723,12 @@ Even if I use GNU Emacs, I like to read my RSS/Atom feds with [newsboat](https:/
 
     pacman -S newsboat
 
+#### Other
+
+Nowadays, it is essential to have an SSD. It is therefore important to control the decrease in the life span of the your SSD. To do this, I use the `hdsentinel`, but be careful that it cannot protect you from a power failure killing the SSD:
+
+    pacman -S hdsentinel
+
 #### Time-based job scheduler
 
 For everyday needs, cronie does the job well:
