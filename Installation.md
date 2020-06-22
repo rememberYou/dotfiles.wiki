@@ -345,13 +345,14 @@ To update the mirrors, we are going to use 8 threads to select the 200 most rece
 
 #### Installation of the packages onto a given root file system
 
-    pacstrap /mnt base btrfs-progs linux linux-firmware
+    pacstrap /mnt base btrfs-progs linux linux-firmware lvm2
 
 Small details about the given packages to `pacstrap`:
 - `base`: package groups which include basic libraries like `gcc` and `linux`;
 - `btrfs-progs`: userspace utilities to manage btrfs filesystems;
 - `linux`: the kernel;
-- `linux-firmware`: the firmware.
+- `linux-firmware`: the firmware;
+- `lvm2`: utilities for Logical Volume Manager 2.
 
 #### Configuration of the system
 
