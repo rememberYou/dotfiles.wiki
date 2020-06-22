@@ -699,6 +699,35 @@ Managing icons can be a real mess. That's why I recommend installing the [Nerd F
 
     yay -S nerd-fonts-complete
 
+#### Mailbox
+
+To manage my emails with GNU Emacs and/or command line, `mu` is perfect:
+
+    pacman -S mu
+
+To synchronize Maildir and IMAP4 mailboxes, I use `isync`:
+
+    pacman -S isync
+
+By default, Google blocks `isync` for email downloads. Therefore, you need to go to Google's security page and enable the "Allow less secure apps" feature.
+
+Next, create all folders that have been specified as Maildirs in your `mbsyncrc` file (e.g. Drafts, gmail, Sent, Trash):
+
+    mkdir -p Maildir/{Drafts,gmail,Sent,Trash}
+
+Then, retrieve the emails for all channels:
+
+    mbsync -a
+
+To automatically synchronize emails, we will create a service and a timer:
+1. [mbsync.service](https://github.com/rememberYou/dotfiles/blob/master/systemd/.config/systemd/user/mbsync.service): mailbox synchronization service;
+2. [mbsync.timer](https://github.com/rememberYou/dotfiles/blob/master/systemd/.config/systemd/user/mbsync.timer): timer that configures `mbsync` to run 2 minutes after startup, then every 5 minutes.
+
+Finally, enable and activate the timer:
+
+    systemctl enable mbsync.timer --user
+    systemctl start mbsync.timer --user
+
 #### RSS/Atom feed reader
 
 Even if I use GNU Emacs, I like to read my RSS/Atom feds with [newsboat](https://github.com/newsboat/newsboat), for its performance:
