@@ -73,7 +73,7 @@ On the assumption that:
 
 Replace _archlinux_ by the name of your ISO image of Arch Linux:
 
-    sudo dd bs=4M if=archlinux.iso of=/dev/sdX status=progress && sync
+    sudo dd if=archlinux.iso of=/dev/sdX bs=4M status=progress && sync
 
 -   `bs` (block size): on modern equipment (less than 5 years old), 4MB is a good bet;
 -   `if`: source of the ISO image of Arch Linux;
@@ -387,8 +387,8 @@ To determine the perfect size for your swap memory, refer to this table:
 Source: [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-swapspace).
 
 As I've got 16 GB of RAM, I will use a swap file of 24G:
-
-    dd if=/dev/zero of=/swapfile bs=1 count=0 seek=24G status=progress
+    
+    dd if=/dev/zero of=/swapfile bs=1M count=24576 status=progress && sync
 
 Set the permissions for the file (a world-readable swap file is a huge local vulnerability):
 
