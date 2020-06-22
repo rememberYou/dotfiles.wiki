@@ -742,17 +742,13 @@ Finally, enable and activate the service:
 
 In order to improve the service life of the lithium battery, we will only allow charging and discharging thresholds.
 
-If you've got a recent ThinkPad, check if your laptop is [compatible](https://github.com/teleshoes/tpacpi-bat/wiki/Supported-Hardware) with `tpacpi-bat`. If so, let's install the package:
-
-    pacman -S tpacpi-bat
-
 To start loading, when it is less than 75% of its maximum capacity:
 
-    sudo tpacpi-bat -v -s startThreshold 0 75
+    echo 75 > /sys/class/power_supply/BAT0/charge_start_threshold
 
 To stop loading when it is at 85% of its maximum capacity:
 
-    sudo tpacpi-bat -v -s stopThreshold 0 85
+    echo 85 > /sys/class/power_supply/BAT0/charge_stop_threshold
 
 #### Time-based job scheduler
 
