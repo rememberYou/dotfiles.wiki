@@ -714,8 +714,8 @@ To automatically synchronize emails, we will create a service and a timer:
 
 Finally, enable and activate the timer:
 
-    systemctl enable mbsync.timer --user
-    systemctl start mbsync.timer --user
+    systemctl --user enable mbsync.timer
+    systemctl --user start mbsync.timer
 
 #### RSS/Atom feed reader
 
@@ -728,6 +728,15 @@ Even if I use GNU Emacs, I like to read my RSS/Atom feds with [newsboat](https:/
 Nowadays, it is essential to have an SSD. It is therefore important to control the decrease in the life span of the your SSD. To do this, I use the `hdsentinel`, but be careful that it cannot protect you from a power failure killing the SSD:
 
     pacman -S hdsentinel
+
+In order to save the read and write cycles of the SSD and thus extend the lifetime of the SSD, the browser profile can be moved in RAM with `profile-sync-daemon`:
+
+    pacman -S profile-sync-daemon
+
+Finally, enable and activate the service:
+
+    systemctl --user enable psd
+    systemctl --user start psd
 
 #### Time-based job scheduler
 
