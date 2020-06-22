@@ -307,7 +307,7 @@ Subvolumes are part of the filesystem with its own and independent file/director
 
 #### Mounting Btrfs subvolumes
 
-    mkdir /mnt/{boot,home}
+    mkdir -p /mnt/{boot,home}
 
     SSD_MOUNTS="autodefrag,compress=lzo,discard,inode_cache,noatime,nodev,rw,space_cache,ssd"
     mount -o subvol=root,$SSD_MOUNTS /dev/mapper/lvmvg-root /mnt
