@@ -402,7 +402,7 @@ Generate `/etc/adjtime`:
 
 Replace `en_US` by your location in the next command and execute it.
 
-    sed -i '/en_US.UTF-8 UTF-8/s/^#//g' /etc/locale.gen
+    sed -i 's/#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
 
 Generate the locales:
 
