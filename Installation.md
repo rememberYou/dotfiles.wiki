@@ -607,7 +607,7 @@ Regarding configuration management and zsh plugins, [oh-my-zsh](https://github.c
 
 I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driven, vim-like browser based on PyQt5:
 
-    pacman -S qutebrowser
+    pacman -S qutebrowser pdfjs
 
 #### Network tools
 
@@ -736,6 +736,9 @@ Finally, enable and activate the service:
 
     systemctl --user enable psd
     systemctl --user start psd
+Read PDF:
+
+    pacman -S evince
 
 #### Pacman
 
