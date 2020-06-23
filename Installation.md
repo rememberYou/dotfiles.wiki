@@ -757,6 +757,15 @@ To stop loading when it is at 85% of its maximum capacity:
 
     echo 85 > /sys/class/power_supply/BAT0/charge_stop_threshold
 
+#### Password manager
+
+    pacman -S pass
+
+#### GnuPG
+
+    ln -sf ~/dotfiles/gnupg/.gnupg/gpg.conf gpg.conf
+    ln -sf ~/dotfiles/gnupg/.gnupg/gpg-agent.conf gpg-agent.conf        
+
 #### Time-based job scheduler
 
 For everyday needs, cronie does the job well:
