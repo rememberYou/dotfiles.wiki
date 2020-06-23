@@ -80,6 +80,8 @@ Replace _archlinux_ by the name of your ISO image of Arch Linux:
 -   `of`: destination to install the ISO image of Arch Linux;
 -   `status`: automatically print periodic updates in the standard output.
 
+**NOTE:** as the linux system caches the system buffers, `sync` ensures that all the changes have been made.
+
 #### Start on USB key ####
 
 To do that, checks the following things:
