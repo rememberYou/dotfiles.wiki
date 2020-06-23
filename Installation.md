@@ -687,6 +687,10 @@ Managing icons can be a real mess. That's why I recommend installing the [Nerd F
 
     yay -S nerd-fonts-complete
 
+#### TeX
+
+    pacman -S biber texlive-core
+
 #### Mailbox
 
 To manage my emails with GNU Emacs and/or command line, `mu` is perfect:
@@ -736,6 +740,7 @@ Finally, enable and activate the service:
 
     systemctl --user enable psd
     systemctl --user start psd
+
 Read PDF:
 
     pacman -S evince
