@@ -662,8 +662,7 @@ Firstly, install `cups`, the standards-based, open source printing system:
     
 Then, enable and start the service:
    
-    systemctl enable org.cups.cupsd.service
-    systemctl start org.cups.cupsd.service
+    systemctl enable org.cups.cupsd.service --now
 
 Finally, install the CUPS driver for your printer (e.g. Brother MFC-J4710DW):
 
@@ -727,8 +726,7 @@ To automatically synchronize emails, we will create a service and a timer:
 
 Finally, enable and activate the timer:
 
-    systemctl --user enable mbsync.timer
-    systemctl --user start mbsync.timer
+    systemctl --user enable mbsync.timer --now
 
 #### RSS/Atom feed reader
 
@@ -748,8 +746,7 @@ In order to save the read and write cycles of the SSD and thus extend the lifeti
 
 Finally, enable and activate the service:
 
-    systemctl --user enable psd
-    systemctl --user start psd
+    systemctl --user enable psd --now
 
 Read PDF:
 
@@ -791,6 +788,14 @@ To stop loading when it is at 85% of its maximum capacity:
 
     ln -sf ~/dotfiles/gnupg/.gnupg/gpg.conf gpg.conf
     ln -sf ~/dotfiles/gnupg/.gnupg/gpg-agent.conf gpg-agent.conf        
+
+#### YubiKey
+
+    pacman -S yubikey-manager acsccid
+
+Finally, enable and activate the service:
+
+    systemctl enable mbsync.timer --now
 
 #### Time-based job scheduler
 
