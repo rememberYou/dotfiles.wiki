@@ -797,6 +797,10 @@ Finally, enable and activate the service:
 
     systemctl enable mbsync.timer --now
 
+#### Network
+
+    yay -S dmenu networkmanager_dmenu
+
 #### Time-based job scheduler
 
 For everyday needs, cronie does the job well:
