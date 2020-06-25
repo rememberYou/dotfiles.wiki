@@ -703,6 +703,10 @@ To manage my emails with GNU Emacs and/or command line, `mu` is perfect:
 
     pacman -S mu
 
+For GNU Emacs:
+
+    mu init
+
 To synchronize Maildir and IMAP4 mailboxes, I use `isync`:
 
     pacman -S isync
@@ -751,6 +755,14 @@ Read PDF:
 
     pacman -S evince
 
+Locate:
+
+    pacman -S mlocate
+
+Update the database:
+   
+    sudo updatedb
+
 #### Pacman
 
 Automatically enable colors for `pacman` and `yay` output on a tty:
@@ -773,7 +785,7 @@ To stop loading when it is at 85% of its maximum capacity:
 
 #### Password manager
 
-    pacman -S pass
+    pacman -S gopass pass
 
 #### GnuPG
 
