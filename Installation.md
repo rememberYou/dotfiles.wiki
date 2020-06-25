@@ -664,9 +664,13 @@ Then, enable and start the service:
    
     systemctl enable org.cups.cupsd.service --now
 
-Finally, install the CUPS driver for your printer (e.g. Brother MFC-J4710DW):
+Following that, install the CUPS driver for your printer (e.g. Brother MFC-J4710DW):
 
     yay -S brother-mfc-j4710dw 
+
+Finally, add your printer:
+
+lpadmin -p Brother_MFC-J4710DW -D "Brother MFC-J4710DW" -E -L "Home" -v ipp://192.168.1.181/ipp/print -m everywhere 
 
 #### Sound System
 
