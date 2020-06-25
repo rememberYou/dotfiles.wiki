@@ -679,9 +679,9 @@ In order to be able to manage several simultaneous inputs, and to allow networke
 
     sudo pacman -S pulseaudio
 
-To control PulseAudio volume with a GUI, `pavucontrol-qt` is perfect:
+To control PulseAudio volume with a GUI and a shell, `pulseaudio-ctl` and `pavucontrol-qt` are perfect:
  
-    sudo pacman -S pavucontrol-qt
+    sudo pacman -S pavucontrol-qt pulseaudio-ctl
 
 Finally, let's install audacity in case we need to do sound processing:
 
