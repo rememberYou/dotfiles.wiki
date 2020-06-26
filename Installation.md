@@ -553,10 +553,11 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim light mako redshift-wlr-gamma-control-git slurp swayidle swaylock waybar wofi wf-recorder
+    pacman -S grim imv light mako redshift-wlr-gamma-control-git slurp swayidle swaylock waybar wofi wf-recorder
 
 Small details about third-party packages:
 - `grim`: region selector for a Wayland compositor;
+- `imv`: image viewer for X11 and Wayland, aimed for tiling window managers;
 - `light`: control backlights;
 - `mako`: lightweight notification daemon for a Wayland compositor;
 - `redshift-wlr-gamma-control-git`: adjusts the color temperature for Wayland;
@@ -764,6 +765,10 @@ Update the database:
    
     sudo updatedb
 
+Others:
+
+    pacman -S translate-shell,
+
 #### Pacman
 
 Automatically enable colors for `pacman` and `yay` output on a tty:
@@ -804,6 +809,10 @@ Finally, enable and activate the service:
 #### Network
 
     yay -S dmenu networkmanager_dmenu
+
+#### Virtualization
+
+    pacman -S qemu samba
 
 #### Time-based job scheduler
 
