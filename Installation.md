@@ -669,9 +669,9 @@ Following that, install the CUPS driver for your printer (e.g. Brother MFC-J4710
 
     yay -S brother-mfc-j4710dw 
 
-Finally, add your printer:
+Finally, add your printer (e.g. for my printer):
 
-lpadmin -p Brother_MFC-J4710DW -D "Brother MFC-J4710DW" -E -L "Home" -v ipp://192.168.1.181/ipp/print -m everywhere 
+lpadmin -p Brother_MFC-J4710DW -D "Brother MFC-J4710DW" -E -L "Home" -v ipp://192.168.1.117/ipp/print -m brother_mfcj4710dw_printer_en.ppd 
 
 #### Sound System
 
