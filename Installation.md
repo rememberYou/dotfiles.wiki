@@ -699,7 +699,7 @@ Managing icons can be a real mess. That's why I recommend installing the [Nerd F
 
 #### TeX
 
-    pacman -S biber texlive-core
+    pacman -S biber texlive-most
 
 #### Mailbox
 
