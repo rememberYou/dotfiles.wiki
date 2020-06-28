@@ -697,6 +697,16 @@ Managing icons can be a real mess. That's why I recommend installing the [Nerd F
 
     yay -S nerd-fonts-complete
 
+#### Syncthing
+
+    pacman -S syncthing
+
+Finally, enable and activate the service:
+
+    systemctl enable syncthing --user --now
+
+Now, you can configure access to your shared folders with `http://localhost:8384`
+
 #### TeX
 
     pacman -S biber texlive-most
