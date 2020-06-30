@@ -705,7 +705,22 @@ Finally, enable and activate the service:
 
     systemctl enable syncthing --user --now
 
-Now, you can configure access to your shared folders with `http://localhost:8384`
+Once the service is activated, the next step is to make the devices that will need to be synchronized communicate with each other. To do this, it is necessary to go to the web interface (`http://localhost:8384`) that is available after activating the service (as shown above).
+
+For example, the synchronization of a computer and a phone is done in 3 steps:
+1. install `syncthing` to your phone;
+2. add the device ID of the computer to the the `syncthing` of the phone;
+3. add the device ID of the phone to the computer (you can detect a proximity device to avoid copying the device ID).
+
+There are two things I like to sync between my phone and my computer:
+1. my agenda;
+2. the contents of my phone.
+
+**NOTE:** the synchronization of the contents of my phone allows me to have a backup of my phone and also to access and modify the content of my phone directly with the computer.
+
+To synchronize the contents (e.g. `/storage/emulated/0/`) of your phone, simply create a folder (e.g. `Phone`) in the `syncthing` of the phone and check the box to synchronize it with the computer that has been added.
+
+Once this is done, the computer's syncthing will display a notification that the phone would like to share the folder (e.g. `Phone`), then simply accept the sharing and specify the folder (e.g. `~/Phone`) where the synchronization will take place.
 
 #### TeX
 
