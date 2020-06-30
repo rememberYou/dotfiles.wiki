@@ -722,6 +722,10 @@ To synchronize the contents (e.g. `/storage/emulated/0/`) of your phone, simply 
 
 Once this is done, the computer's syncthing will display a notification that the phone would like to share the folder (e.g. `Phone`), then simply accept the sharing and specify the folder (e.g. `~/Phone`) where the synchronization will take place.
 
+One last thing I like to do is synchronize local music between my phone and my computer. To do this, a symbolic link is enough:
+
+    ln -s ~/Music ~/Phone/Music
+
 #### TeX
 
     pacman -S biber texlive-most
