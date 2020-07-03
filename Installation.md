@@ -724,7 +724,7 @@ Once this is done, the computer's syncthing will display a notification that the
 
 One last thing I like to do is synchronize local music between my phone and my computer. To do this, a symbolic link is enough:
 
-    ln -s ~/Music ~/Phone/Music
+    ln -s ~/Phone/Music ~/Music
 
 #### TeX
 
@@ -796,7 +796,7 @@ Update the database:
 
 Others:
 
-    pacman -S translate-shell,
+    pacman -S translate-shell, youtube-dl
 
 #### Pacman
 
@@ -842,6 +842,10 @@ Finally, enable and activate the service:
 #### Virtualization
 
     pacman -S qemu samba
+
+#### Python
+
+    pacman -S python-black
 
 #### Time-based job scheduler
 
