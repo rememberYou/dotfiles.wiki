@@ -604,7 +604,9 @@ Regarding configuration management and zsh plugins, [oh-my-zsh](https://github.c
 
 [GNU Emacs](https://www.gnu.org/software/emacs/), of course:
 
-    pacman -S emacs
+    pacman -S emacs-git
+
+**NOTE:** to avoid random issues, prefer the stable version `emacs`
 
 #### Web browser
 
