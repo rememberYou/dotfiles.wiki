@@ -829,6 +829,12 @@ To stop loading when it is at 85% of its maximum capacity:
     ln -sf ~/dotfiles/gnupg/.gnupg/gpg.conf gpg.conf
     ln -sf ~/dotfiles/gnupg/.gnupg/gpg-agent.conf gpg-agent.conf        
 
+#### Fonts
+
+I'm a fan of Source Code Pro:
+
+    pacman -S adobe-source-code-pro
+
 #### YubiKey
 
     pacman -S yubikey-manager acsccid
