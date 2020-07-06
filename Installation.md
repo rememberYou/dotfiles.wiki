@@ -553,7 +553,7 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim imv light mako redshift-wlr-gamma-control-git slurp swayidle swaylock waybar wofi wf-recorder
+    pacman -S grim imv light mako redshift-wlr-gamma-control-git slurp swayidle swaylock waybar wofi wf-recorder xbindkeys
 
 Small details about third-party packages:
 - `grim`: region selector for a Wayland compositor;
@@ -565,8 +565,9 @@ Small details about third-party packages:
 - `swayidle`: idle management daemon for a Wayland compositor;
 - `swaylock`: screen locker for a Wayland compositor;
 - `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors;
-- `wofi`: Program launcher for a Wayland compositor;
-- `wf-recorder`: screen recorder for Wlroots based compositors.
+- `wofi`: program launcher for a Wayland compositor;
+- `wf-recorder`: screen recorder for Wlroots based compositors;
+- `xbindkeys`: launch shell commands with your keyboard or your mouse (works also for Wayland).
 
 #### AUR helper
     
