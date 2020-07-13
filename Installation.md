@@ -852,6 +852,10 @@ Finally, enable and activate the service:
 
     pacman -S qemu samba
 
+#### Spell checker and translator
+
+    pacman -S aspell hunspell hunspell-en_US hunspell-fr trans
+
 #### Python
 
     pacman -S python-black
