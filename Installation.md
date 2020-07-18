@@ -741,7 +741,7 @@ To manage my emails with GNU Emacs and/or command line, `mu` is perfect:
 
 For GNU Emacs:
 
-    mu init
+    mu init --maildir ~/Maildir --my-address=${EMAIL}
 
 To synchronize Maildir and IMAP4 mailboxes, I use `isync`:
 
