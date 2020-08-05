@@ -553,14 +553,14 @@ To do things right to the end, I invite you to adopt [sway](https://github.com/s
 
 Complementary to `sway`, install third-party packages:
 
-    pacman -S grim imv light mako redshift-wlr-gamma-control-git slurp swayidle swaylock waybar wf-recorder wofi xbindkeys
+    pacman -S gammastep grim imv light mako slurp swayidle swaylock waybar wf-recorder wofi xbindkeys
 
 Small details about third-party packages:
+- `gammastep`: adjusts the color temperature for Wayland;
 - `grim`: region selector for a Wayland compositor;
 - `imv`: image viewer for X11 and Wayland, aimed for tiling window managers;
 - `light`: control backlights;
 - `mako`: lightweight notification daemon for a Wayland compositor;
-- `redshift-wlr-gamma-control-git`: adjusts the color temperature for Wayland;
 - `slurp`: allows you to take images for a Wayland compositor;
 - `swayidle`: idle management daemon for a Wayland compositor;
 - `swaylock`: screen locker for a Wayland compositor;
