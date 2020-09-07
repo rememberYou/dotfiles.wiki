@@ -59,19 +59,19 @@ On the assumption that:
 
 #### Make a FAT32 partition with boot flag  #####
 
-```bash
+```sh
 sudo fdisk /dev/sdX
 ```
 
 #### Formatting the USB Flash Drive #####
 
-```bash
+```sh
 sudo mkfs.vfat -F32 /dev/sdXY
 ```
 
 #### Labeling the USB Flash Drive  #####
 
-```bash
+```sh
 sudo mlabel -i /dev/sdXY ::LABEL
 ```
 
@@ -79,7 +79,7 @@ sudo mlabel -i /dev/sdXY ::LABEL
 
 Replace _archlinux_ by the name of your ISO image of Arch Linux:
 
-```bash
+```sh
 sudo dd if=archlinux.iso of=/dev/sdX bs=4M status=progress && sync
 ```
 
@@ -108,7 +108,7 @@ Before proceeding with the installation of Arch Linux, it is important to:
 
 To verify that your system has Internet access, you can check it by pinging to any site (_e.g._ Google):
 
-```bash
+```sh
 ping -c 3 google.com
 ```
 
@@ -116,7 +116,7 @@ ping -c 3 google.com
 
 To find out if you started in UEFI mode (recommended), simply check that the following command returns a list of defined UEFI variables. Otherwise, it means you have started in BIOS Legacy mode:
 
-```bash
+```sh
 efivar -l
 ```
 
@@ -124,7 +124,7 @@ efivar -l
 
 Let's enable automatic time synchronization with the remote NTP server:
 
-```bash
+```sh
 timedatectl set-ntp true
 ```
 
@@ -148,13 +148,13 @@ Replace `/dev/nvme0n1` with your SSD name.
 
 To achieve a SSD memory cell clearing, `hdparms` utility only works for devices that understand the ATA protocol (cf. [Arch Wiki](https://wiki.archlinux.org/index.php/Solid_state_drive/Memory_cell_clearing)). So, if like me, you have a NVMe SSD, then you need to install `nvme-cli`:
 
-```bash
+```sh
 pacman -S nvme-cli
 ```
 
 #### Format namespace with new block format
 
-```bash
+```sh
 nvme format -s 1 /dev/nvme0n1
 ```
 
@@ -166,19 +166,19 @@ Let's fill our disk with random data to protect ourselves in order to protect ou
 
 ##### Create a temporary encrypted container on the complete device to be encrypted
 
-```bash
+```sh
 cryptsetup open --type plain -d /dev/urandom /dev/nvme0n1 to_be_wiped
 ```
 
 Once done, check that the container exists:
 
-```bash
+```sh
 lsblk
 ```
 
 ##### Wipe the container with zeros 
 
-```bash
+```sh
 dd if=/dev/zero of=/dev/mapper/to_be_wiped bs=4096 status=progress
 ```
 
@@ -186,7 +186,7 @@ dd if=/dev/zero of=/dev/mapper/to_be_wiped bs=4096 status=progress
 
 ##### Close the temporary container
 
-```bash
+```sh
 cryptsetup close to_be_wiped
 ```
 
@@ -225,34 +225,38 @@ Without going into details, `Btrfs` is stable, allows for better data compressio
 
 In order to know the name of your disk, it is necessary to list the partition tables for the specified devices:
 
-```bash
+```sh
 fdisk -l
 ```
 
 Let's select our disk to build the table:
 
-```bash
+```sh
 gdisk /dev/nvme0n1
 ```
 
 Then, create a new empty GTP partition table by pressing the `o` key.
 
 #### EFI
-    n
-    Partition number (1-128, default 1):
-    First sector (2048-2000409230, default = 2048) or {+-}size{KMGTP}:
-    Last sector (2048-2000409230, default = 2000409230) or {+-}size{KMGTP}: +512M
-    Current type is'Linux filesystem'
-    Hex code or GUID (L to show codes, Enter = 8300): ef00
-    Changed type of partition to 'EFI System'
+```sh
+n
+Partition number (1-128, default 1):
+First sector (2048-2000409230, default = 2048) or {+-}size{KMGTP}:
+Last sector (2048-2000409230, default = 2000409230) or {+-}size{KMGTP}: +512M
+Current type is 'Linux filesystem'
+Hex code or GUID (L to show codes, Enter = 8300): ef00
+Changed type of partition to 'EFI System'
+```
 
 #### /
-    n
-    Partition number (2-128, default 2):
-    First sector (1050624-2000409230, default = 1050624) or {+-}size{KMGTP}:
-    Last sector (1050624-2000409230, default = 2000409230) or {+-}size{KMGTP}:
-    Current type is'Linux filesystem'Hex code or GUID (L to show codes, Enter = 8300): 8e00
-    Changed type of partition to'Linux LVM'
+```
+n
+Partition number (2-128, default 2):
+First sector (1050624-2000409230, default = 1050624) or {+-}size{KMGTP}:
+Last sector (1050624-2000409230, default = 2000409230) or {+-}size{KMGTP}:
+Current type is 'Linux filesystem'Hex code or GUID (L to show codes, Enter = 8300): 8e00
+Changed type of partition to'Linux LVM'
+```
 
 #### Print the partition table
 
@@ -279,9 +283,11 @@ To keep it short, LUKS is a container format that will be used to encrypt contai
 
 To encrypt our `/` partition, we will use the `cryptsetup` tool:
 
-    cryptsetup --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2 --type luks2
-    Are you sure? YES
-    Enter passphrase (twice)
+```
+cryptsetup --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2 --type luks2
+Are you sure? YES
+Enter passphrase (twice)
+```
 
 **NOTE:** the majority of current CPU platforms being 64 bits, I recommend using `SHA-512` which allows better performance than the `SHA-256` for keys of size ≥ 256 bytes (default size for `cryptsetup`).
 
@@ -289,8 +295,10 @@ To encrypt our `/` partition, we will use the `cryptsetup` tool:
 
 The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme0n1p2` disk and name it `cryptlvm`:
 
-    cryptsetup open /dev/nvme0n1p2 cryptlvm --type luks2
-    Enter passphrase
+```
+cryptsetup open /dev/nvme0n1p2 cryptlvm --type luks2
+Enter passphrase
+```
 
 The decrypted container is now available at `/dev/mapper/cryptlvm`.
 
@@ -300,19 +308,19 @@ LVM is a logical volume manager for the Linux kernel. It is thanks to it that we
 
 #### Create a physical volume on top of the opened LUKS container
 
-```bash
+```sh
 pvcreate /dev/mapper/cryptlvm
 ```
 
 #### Add the previously created physical volume to a volume group
 
-```bash    
+```sh    
 vgcreate lvmvg /dev/mapper/cryptlvm
 ```
 
 #### Create the root logical volume on the volume group
 
-```bash
+```sh
 lvcreate -l 100%FREE lvmvg -n root
 ```
 
@@ -320,7 +328,7 @@ lvcreate -l 100%FREE lvmvg -n root
 
 As partitions are created, each of them must be formatted with an appropriate file system:
 
-```bash
+```sh
 mkfs.fat -F32 /dev/nvme0n1p1
 mkfs.btrfs -L btrfs /dev/mapper/lvmvg-root
 ```
@@ -333,7 +341,7 @@ Subvolumes are part of the filesystem with its own and independent file/director
 
 #### Create Btrfs subvolumes
 
-```bash
+```sh
 mount /dev/mapper/lvmvg-root /mnt
 btrfs subvolume create /mnt/root
 btrfs subvolume create /mnt/home
@@ -342,7 +350,7 @@ umount /mnt
 
 #### Mounting Btrfs subvolumes
 
-```bash
+```sh
 mkdir -p /mnt/boot
 mkdir -p /mnt/home
 
@@ -374,20 +382,20 @@ Small details on the options given with the `-o` flag:
 
 Before changing anything, it is good to make a backup of this file:
 
-```bash
+```sh
 cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bk
 ```
 
 To update the mirrors, we are going to use 8 threads to select the 200 most recently synchronized HTTP or HTTPS mirrors, sort them by download speed, and overwrite the file `/etc/pacman.d/mirrorlist`:
 
-```bash
+```sh
 pacman -S reflector
 reflector --latest 200 --threads 8 --verbose --protocol http --protocol https --sort rate --save /etc/pacman.d/mirrorlist
 ```
 
 #### Installation of the packages onto a given root file system
 
-```bash
+```sh
 pacstrap /mnt base btrfs-progs linux linux-firmware lvm2
 ```
 
@@ -404,13 +412,13 @@ In this section, we will configure the system base in order to have a decent env
 
 ##### Generate a fstab file
 
-```bash
+```sh
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
 
 ##### Change root into the new system
 
-```bash
+```sh
 arch-chroot /mnt
 ```
 
@@ -418,7 +426,7 @@ arch-chroot /mnt
 
 To create the swap file, we will create a zero length file, set the `No_COW` attribute and make sure compression is disabled:
 
-```bash
+```sh
 truncate -s 0 /swapfile
 chattr +C /swapfile
 btrfs property set /swapfile compression none
@@ -426,38 +434,38 @@ btrfs property set /swapfile compression none
 
 Despite [RedHat's recommendation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/storage_administration_guide/ch-swapspace), I recommend 4-8GB for the size of the swap file because I don't intend to use hibernation (suspend-to-disk):
  
-```bash   
+```sh   
 dd if=/dev/zero of=/swapfile bs=1M count=8192 status=progress && sync
 ```
 
 Set the permissions for the file (a world-readable swap file is a huge local vulnerability):
 
-```bash
+```sh
 chmod 600 /swapfile
 ```
 
 Format the `/swapfile` file to swap and activate it:
 
-```bash
+```sh
 mkswap /swapfile
 swapon /swapfile
 ```
 
 Finally, add an entry for the swap file in the fstab:
 
-```bash
+```sh
 echo "/swapfile none swap defaults 0 0" >> /etc/fstab
 ```
 
 ##### Set the time zone
 
-```bash
+```sh
 ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
 ```
 
 Generate `/etc/adjtime`:
  
-```bash   
+```sh   
 hwclock --systohc
 ```
 
@@ -465,39 +473,39 @@ hwclock --systohc
 
 Replace `en_US` by your location in the next command and execute it.
 
-```bash
+```sh
 sed -i 's/#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
 ```
 
 Generate the locales:
 
-```bash
+```sh
 locale-gen
 ```
 
 Set the `LANG` variable in `/etc/locale.conf`:
 
-```bash
+```sh
 echo "LANG=en_US.UTF-8" >> /etc/locale.conf
 ```
 ##### Network configuration
 
 Install and enable network management daemon:
 
-```bash
+```sh
 pacman -S networkmanager
 systemctl enable NetworkManager    
 ```
 
 In this example, the computer hostname is ThinkPad. Replace it with whatever you like.
 
-```bash
+```sh
 echo ThinkPad > /etc/hostname
 ```
 
 Add matching entries to `/etc/hosts`:
 
-```bash
+```sh
 echo "127.0.0.1  localhost" >> /etc/hosts
 echo "::1        localhost" >> /etc/hosts
 echo ":127.0.1.1 ThinkPad.localdomain  ThinkPad" >> /etc/hosts
@@ -505,7 +513,7 @@ echo ":127.0.1.1 ThinkPad.localdomain  ThinkPad" >> /etc/hosts
 
 ##### Set the root password
 
-```bash
+```sh
 passwd
 ```
 
@@ -513,7 +521,7 @@ passwd
 
 In order to avoid using `root` all the time, it is important to create your user account with the command below, by replacing `Who Cares` with your full name and `someone` with your username:
 
-```bash
+```sh
 useradd -m -G storage,video,wheel -c 'Who Cares' -s /bin/bash someone
 passwd someone
 ```
@@ -525,13 +533,13 @@ Small details about the given groups to `someone`:
 
 Finally, allow users to sometimes have `root` privileges in order to perform some administrative tasks:
 
-```bash    
+```sh    
 sed -i '/# %wheel ALL=(ALL) ALL/s/^# //' /etc/sudoers
 ```
 
 ##### Create an initial ramdisk environment
 
-```bash
+```sh
 nano /etc/mkinitcpio.conf
 ```
 
@@ -547,12 +555,14 @@ When using the ramdisk environment, it is necessary to take into account LVM, `B
 
 To summarize, you must have this in your `MODULES` and `HOOKS` sections:
 
-    MODULES=(vfat)
-    HOOKS=(base udev autodetect modconf block encrypt lvm2 resume filesystems keyboard btrfs)
+```sh
+MODULES=(vfat)
+HOOKS=(base udev autodetect modconf block encrypt lvm2 resume filesystems keyboard btrfs)
+```
 
 Finally, recreate the `initramfs` image:
 
-```bash
+```sh
 mkinitcpio -p linux
 ```
 
@@ -562,13 +572,13 @@ Since we have an EFI system and we will probably not use all the features of GRU
 
 #### Install systemd-boot into the EFI system partition
 
-```bash
+```sh
 bootctl install
 ```
 
 #### Configuring the loader
 
-```bash
+```sh
 echo "default  arch" > /boot/loader/loader.conf
 echo "timeout  0" >> /boot/loader/loader.conf
 echo "console-mode max" >> /boot/loader/loader.conf
@@ -587,7 +597,7 @@ To add the loader, it is necessary to distinguish 2 cases:
 1. For AMD processors the microcode updates are available in `linux-firmware`, which is installed as part of the base system.
 2. For Intel processors, it is necessary to install the `intel-ucode` package and add the line `initrd /intel ucode.img` as shown below:
 
-```bash
+```sh
 pacman -S intel-ucode
 
 echo "title   Arch Linux" > /boot/loader/entries/arch.conf
@@ -614,7 +624,7 @@ Small details about the options given to the `cryptdevice`:
 
 Congratulations, we are ready for a first reboot, don't forget to remove installation media:
 
-```bash
+```sh
 exit
 umount -R /mnt
 reboot
@@ -632,13 +642,13 @@ However, if you are interested in trying my graphical environment, then this sec
 
 To do things right to the end, I invite you to adopt [sway](https://github.com/swaywm/sway), an i3-compatible Wayland compositor:
 
-```bash 
+```sh 
 sudo pacman -S sway
 ```
 
 Complementary to `sway`, install third-party packages:
 
-```bash
+```sh
 pacman -S gammastep grim imv light mako slurp swayidle swaylock waybar wf-recorder wofi xbindkeys
 ```
 
@@ -660,7 +670,7 @@ Small details about third-party packages:
     
 Unless you want to install all your packages manually, you should use an AUR helper and more specifically [yay](https://github.com/Jguer/yay):
 
-```bash
+```sh
 pacman -S git
 git clone https://aur.archlinux.org/yay.git
 cd yay
@@ -672,7 +682,7 @@ cd .. && rm -r yay
 
 To avoid problems, I recommend using the development version:
 
-```bash
+```sh
 yay -S wl-clipboard-git
 ```
 
@@ -680,7 +690,7 @@ yay -S wl-clipboard-git
 
 As a terminal, I use [alacritty](https://github.com/jwilm/alacritty), a cross-platform, GPU-accelerated terminal emulator:
 
-```bash
+```sh
 pacman -S alacritty
 ```
 
@@ -688,13 +698,13 @@ pacman -S alacritty
 
 For the Shell, I like to use ZSH for its many features:
 
-```bash
+```sh
 pacman -S zsh zsh-completions
 ```
 
 Regarding configuration management and zsh plugins, [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) is recommended:
 
-```bash
+```sh
 sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 mv ~/.oh-my-zsh ~/.conf/oh-my-zsh
 ```
@@ -703,7 +713,7 @@ mv ~/.oh-my-zsh ~/.conf/oh-my-zsh
 
 [GNU Emacs](https://www.gnu.org/software/emacs/), of course:
 
-```bash
+```sh
 yay -S emacs-git
 ```
 
@@ -711,7 +721,7 @@ yay -S emacs-git
 
 If you want to install my GNU Emacs configuration, nothing could be easier:
 
-```bash
+```sh
 git clone https://github.com/rememberYou/.emacs.d.git ~/.emacs.d
 ```
 
@@ -719,13 +729,13 @@ git clone https://github.com/rememberYou/.emacs.d.git ~/.emacs.d
 
 I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driven, vim-like browser based on PyQt5:
 
-```bash
+```sh
 pacman -S qutebrowser pdfjs
 ```
 
 #### Network tools
 
-```bash
+```sh
 yay -S gnome-keyring networkmanager-dmenu-git nmap
 ```
 
@@ -736,7 +746,7 @@ Small details about third-party packages:
 
 #### NTFS
 
-```bash
+```sh
 pacman -S ntfs-3g
 ```
 
@@ -744,7 +754,7 @@ pacman -S ntfs-3g
 
 For what I do, [gimp](https://www.gimp.org/) and [inkscape](https://inkscape.org/), satisfies me:
 
-```bash   
+```sh   
 pacman -S gimp inkscape
 ```
 
@@ -752,7 +762,7 @@ pacman -S gimp inkscape
 
 Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configuration of my dotfiles is easy:
 
-```bash
+```sh
 pacman -S stow
 git clone https://github.com/rememberYou/dotfiles.git
 cd dotfiles
@@ -767,7 +777,7 @@ ln -sf ~/.config/zsh/zshenv ~/.zshenv
 
 I prefer [mpv](https://mpv.io/), because it has a video output based on OpenGL:
 
-```bash
+```sh
 pacman -S mpv
 ```
 
@@ -775,7 +785,7 @@ pacman -S mpv
 
 If like me you need to write French on a qwerty keyboard, then `xkb-qwerty-fr` allows you to provide a French qwerty keymap:
 
-```bash
+```sh
 yay -S xkb-qwerty-fr
 ```
 
@@ -783,19 +793,19 @@ yay -S xkb-qwerty-fr
 
 Firstly, install `cups`, the standards-based, open source printing system:
  
-```bash   
+```sh   
 yay -S cups
 ```
     
 Then, enable and start the service:
 
-```bash   
+```sh   
 systemctl enable org.cups.cupsd.service --now
 ```
 
 Following that, install the CUPS driver for your printer (e.g. Brother MFC-J4710DW):
 
-```bash
+```sh
 yay -S brother-mfc-j4710dw
 ```
 
@@ -807,25 +817,25 @@ lpadmin -p Brother_MFC-J4710DW -D "Brother MFC-J4710DW" -E -L "Home" -v lpd://BR
 
 Let's use ALSA to manage device drivers and lowest-level support for audio hardware:
 
-```bash
+```sh
 pacman -S alsa-utils
 ```
 
 In order to be able to manage several simultaneous inputs, and to allow networked audio, let's install PulseAudio as a sound server:
 
-```bash
+```sh
 pacman -S pulseaudio
 ```
 
 To control PulseAudio volume with a GUI and a shell, `pulseaudio-ctl` and `pavucontrol-qt` are perfect:
  
-```bash
+```sh
 yay -S pavucontrol-qt pulseaudio-ctl
 ```
 
 Finally, let's install audacity in case we need to do sound processing:
 
-```bash
+```sh
 pacman -S audacity
 ```
 
@@ -833,7 +843,7 @@ pacman -S audacity
 
 Managing icons can be a real mess. That's why I recommend installing the [Nerd Fonts](https://www.nerdfonts.com/) which have a large collection of icons:
 
-```bash
+```sh
 yay -S nerd-fonts-complete
 ```
 
@@ -841,13 +851,13 @@ yay -S nerd-fonts-complete
 
 #### Syncthing
 
-```bash
+```sh
 pacman -S syncthing
 ```
 
 Finally, enable and activate the service:
 
-```bash
+```sh
 systemctl enable syncthing --user --now
 ```
 
@@ -870,13 +880,13 @@ Once this is done, the computer's syncthing will display a notification that the
 
 One last thing I like to do is synchronize local music between my phone and my computer. To do this, a symbolic link is enough:
 
-```bash
+```sh
 ln -s ~/Phone/Music ~/Music
 ```
 
 #### TeX
 
-```bash
+```sh
 pacman -S biber texlive-most
 ```
 
@@ -884,13 +894,13 @@ pacman -S biber texlive-most
 
 To manage my emails with GNU Emacs and/or command line, `mu` is perfect:
 
-```bash
+```sh
 yay -S mu
 ```
 
 For GNU Emacs:
 
-```bash
+```sh
 mu init --maildir ~/Maildir --my-address=terencio.agozzino@gmail.com
 ```
 
@@ -898,7 +908,7 @@ Replace `terencio.agozzino@gmail.com` by your email address.
 
 To synchronize Maildir and IMAP4 mailboxes, I use `isync`:
 
-```bash
+```sh
 pacman -S isync
 ```
 
@@ -906,13 +916,13 @@ By default, Google blocks `isync` for email downloads. Therefore, you need to go
 
 Next, create all folders that have been specified as Maildirs in your `mbsyncrc` file (e.g. Drafts, gmail, Sent, Trash):
 
-```bash
+```sh
 mkdir -p Maildir/{Drafts,gmail,Sent,Trash}
 ```
 
 Then, retrieve the emails for all channels:
 
-```bash
+```sh
 mbsync -a
 ```
 
@@ -922,7 +932,7 @@ To automatically synchronize emails, we will create a service and a timer:
 
 Finally, enable and activate the timer:
 
-```bash
+```sh
 systemctl --user enable mbsync.timer --now
 ```
 
@@ -930,7 +940,7 @@ systemctl --user enable mbsync.timer --now
 
 Even if I use GNU Emacs, I like to read my RSS/Atom feds with [newsboat](https://github.com/newsboat/newsboat), for its performance:
 
-```bash
+```sh
 pacman -S newsboat
 ```
 
@@ -938,43 +948,43 @@ pacman -S newsboat
 
 Nowadays, it is essential to have an SSD. It is therefore important to control the decrease in the life span of the your SSD. To do this, I use the `hdsentinel`, but be careful that it cannot protect you from a power failure killing the SSD:
 
-```bash
+```sh
 yay -S hdsentinel
 ```
 
 In order to save the read and write cycles of the SSD and thus extend the lifetime of the SSD, the browser profile can be moved in RAM with `profile-sync-daemon`:
 
-```bash
+```sh
 pacman -S profile-sync-daemon
 ```
 
 Finally, enable and activate the service:
 
-```bash
+```sh
 systemctl --user enable psd --now
 ```
 
 Read PDF:
 
-```bash
+```sh
 pacman -S evince
 ```
 
 Locate:
 
-```bash
+```sh
 pacman -S mlocate
 ```
 
 Update the database:
    
-```bash
+```sh
 sudo updatedb
 ```
 
 Others:
 
-```bash
+```sh
 pacman -S translate-shell youtube-dl
 ```
 
@@ -982,7 +992,7 @@ pacman -S translate-shell youtube-dl
 
 Automatically enable colors for `pacman` and `yay` output on a tty:
 
-```bash
+```sh
 sudp sed -i 's/#Color/Color/' /etc/pacman.conf
 ```
 
@@ -994,56 +1004,56 @@ In order to improve the service life of the lithium battery, we will only allow 
 
 To start loading, when it is less than 75% of its maximum capacity:
 
-```bash
+```sh
 sudo echo 75 > /sys/class/power_supply/BAT0/charge_start_threshold
 ```
 
 To stop loading when it is at 85% of its maximum capacity:
 
-```bash
+```sh
 sudo echo 85 > /sys/class/power_supply/BAT0/charge_stop_threshold
 ```
 
 #### Password manager
 
-```bash
+```sh
 pacman -S gopass pass
 ```
 
 #### GnuPG
 
-```bash
+```sh
 ln -sf ~/dotfiles/gnupg/.gnupg/gpg.conf gpg.conf
 ln -sf ~/dotfiles/gnupg/.gnupg/gpg-agent.conf gpg-agent.conf
 ```
 
 #### YubiKey
 
-```bash
+```sh
 pacman -S yubikey-manager acsccid
 ```
 
 Finally, enable and activate the service:
 
-```bash
+```sh
 systemctl enable pcscd.service --now
 ```
 
 #### Virtualization
 
-```bash
+```sh
 pacman -S qemu samba
 ```
 
 #### Spell checker and translator
 
-```bash
+```sh
 pacman -S aspell hunspell hunspell-en_US hunspell-fr
 ```
 
 #### Python
 
-```bash
+```sh
 pacman -S python-black
 ```
 
@@ -1051,7 +1061,7 @@ pacman -S python-black
 
 For everyday needs, cronie does the job well:
 
-```bash
+```sh
 pacman -S cronie
 ```
 
@@ -1059,14 +1069,14 @@ A good practice is to regularly back up the installed packages, in order to easi
 
 To do this, create the location where you want to make your backups and edit the current `crontab`:
 
-```bash
+```sh
 mkdir -p ~/Backups/packages
 crontab -e 
 ```
 
 where the rules to be added to the crontab are:
 
-```bash
+```sh
 5 */2 * * * /usr/bin/yay -Syuw --noconfirm
 */50 * * * * echo "$(yay -Qnq)" > ~/Backups/packages/native.list
 */50 * * * * echo "$(yay -Qmq)" > ~/Backups/packages/foreign.list
