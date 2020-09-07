@@ -643,7 +643,13 @@ However, if you are interested in trying my graphical environment, then this sec
 To do things right to the end, I invite you to adopt [sway](https://github.com/swaywm/sway), an i3-compatible Wayland compositor:
 
 ```sh 
-sudo pacman -S qt5-wayland sway
+sudo pacman -S sway
+```
+
+To allow Wayland support in Qt 5 and to run Xwayland applications (since many applications are not natively compatible with Wayland) here are the two packages to install:
+
+```sh
+yay -S qt5-wayland xorg-server-xwayland 
 ```
 
 Complementary to `sway`, install third-party packages:
