@@ -302,7 +302,7 @@ To keep it short, LUKS is a container format that will be used to encrypt contai
 To encrypt our `/` partition, we will use the `cryptsetup` tool:
 
 ```
-cryptsetup --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2 --type luks2
+cryptsetup --hash sha512 --use-random --verify-passphrase luksFormat /dev/nvme0n1p2
 Are you sure? YES
 Enter passphrase (twice)
 ```
@@ -314,7 +314,7 @@ Enter passphrase (twice)
 The `/` partition being encrypted, we will open the LUKS container on `/dev/nvme0n1p2` disk and name it `cryptlvm`:
 
 ```
-cryptsetup open /dev/nvme0n1p2 cryptlvm --type luks2
+cryptsetup open /dev/nvme0n1p2 cryptlvm
 Enter passphrase
 ```
 
