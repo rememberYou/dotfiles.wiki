@@ -835,7 +835,9 @@ yay -S brother-mfc-j4710dw
 
 Finally, add your printer with the CUPS interface or in command line (_e.g.,_ for my printer):
 
+```sh
 lpadmin -p Brother_MFC-J4710DW -D "Brother MFC-J4710DW" -E -L "Home" -v lpd://BRW0C84DC59D665/BINARY_P1 -m brother_mfcj4710dw_printer_en.ppd 
+```
 
 #### Sound System
 
@@ -871,7 +873,7 @@ Managing icons can be a real mess. That's why I recommend installing the [Nerd F
 yay -S nerd-fonts-complete
 ```
 
-*NOTE:* this package will also install `adobe-source-code-pro-fonts` if like me, you are a fan of the Adobe Source Code Pro font.
+**NOTE:** this package will also install `adobe-source-code-pro-fonts` if like me, you are a fan of the `Adobe Source Code Pro` font.
 
 #### Syncthing
 
@@ -1078,7 +1080,7 @@ pacman -S aspell hunspell hunspell-en_US hunspell-fr
 #### Python
 
 ```sh
-pacman -S python-black
+pacman -S python-black pyenv python-isort pyright
 ```
 
 #### Time-based job scheduler
