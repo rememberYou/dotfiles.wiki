@@ -100,13 +100,31 @@ To do that, checks the following things:
 ### <a name="before-installation"></a>Before installation
 
 Before proceeding with the installation of Arch Linux, it is important to:
--   change the console font;
+-   check that you have saved what you need to save;
 -   check if you have an Internet access;
 -   booted in UEFI mode or not.
 
+### What needs to be saved
+
+This question is specific to each one. However here is what you should save on a hard disk before each reinstallation:
+1. **Your public and private GPG keys**:
+```bash
+gpg --export --armor > public.key
+gpg --export-secret-key --armor > private.key
+```
+
+2. **Your shared GPG files**: my shared GPG files are located in the `~/.config/gnupg/shared/` folder.
+
+3. **Your data**: mostly the `Desktop`, `Documents`, `Downloads`, `Pictures` and `Videos` folders.
+
+**NOTE:** if like me you have your dotfiles on a GitHub repository, make sure you have pushed your latest changes. The same goes for other repositories related to your other projects.
+
+4. **Other type of data**: this can be about your courses (if it is in a separate folder not hosted on GitHub/cloud), your more personal data. In my case, I have a `~/.personal` folder where I like to keep my agenda, notes, summaries, etc.
+
+
 #### Internet access
 
-To verify that your system has Internet access, you can check it by pinging to any site (_e.g._ Google):
+To verify that your system has Internet access, you can check it by pinging to any site (_e.g.,_ Google):
 
 ```sh
 ping -c 3 google.com
@@ -607,7 +625,7 @@ echo "initrd  /initramfs-linux.img" >> /boot/loader/entries/arch.conf
 echo "options cryptdevice=UUID=$(blkid /dev/nvme0n1p2 -s UUID -o value):lvm:allow-discards root=/dev/mapper/lvmvg-root rootfstype=btrfs rootflags=subvol=root resume=/dev/mapper/lvmvg-root resume_offset=$(filefrag -v /swapfile | sed '4q;d' | awk '{print $4}' | cut -d'.' -f1) quiet splash rw" >> /boot/loader/entries/arch.conf
 ```
 
-Where the `<UUID>` in `cryptdevice` corresponds to the `UUID` of the encrypted root (e.g. `/dev/nvme0n1p2`).
+Where the `<UUID>` in `cryptdevice` corresponds to the `UUID` of the encrypted root (_e.g.,_ `/dev/nvme0n1p2`).
 
 Small details about the given parameters entered:
 - `title`: operating system name;
@@ -725,7 +743,7 @@ yay -S emacs-git
 
 **NOTE:** to avoid random issues, prefer the stable version `emacs`
 
-If you want to install my GNU Emacs configuration, nothing could be easier:
+If you would li ke to install [my GNU Emacs configuration](https://github.com/rememberYou/.emacs.d), nothing could be easier:
 
 ```sh
 git clone https://github.com/rememberYou/.emacs.d.git ~/.emacs.d
@@ -809,15 +827,15 @@ Then, enable and start the service:
 systemctl enable org.cups.cupsd.service --now
 ```
 
-Following that, install the CUPS driver for your printer (e.g. Brother MFC-J4710DW):
+Following that, install the CUPS driver for your printer (_e.g.,_ Brother MFC-J4710DW):
 
 ```sh
 yay -S brother-mfc-j4710dw
 ```
 
-Finally, add your printer with the CUPS interface or in command line (e.g. for my printer):
+Finally, add your printer with the CUPS interface or in command line (_e.g.,_ for my printer):
 
-lpadmin -p Brother_MFC-J4710DW -D "Brother MFC-J4710DW" -E -L "Home" -v lpd://BRW0C84DC59D665/BINARY_P1|Brother MFC-J4710DW -m brother_mfcj4710dw_printer_en.ppd 
+lpadmin -p Brother_MFC-J4710DW -D "Brother MFC-J4710DW" -E -L "Home" -v lpd://BRW0C84DC59D665/BINARY_P1 -m brother_mfcj4710dw_printer_en.ppd 
 
 #### Sound System
 
@@ -880,11 +898,11 @@ There are two things I like to sync between my phone and my computer:
 
 **NOTE:** the synchronization of the contents of my phone allows me to have a backup of my phone and also to access and modify the content of my phone directly with the computer.
 
-To synchronize the contents (e.g. `/storage/emulated/0/`) of your phone, simply create a folder (e.g. `Phone`) in the `syncthing` of the phone and check the box to synchronize it with the computer that has been added.
+To synchronize the contents (_e.g.,_ `/storage/emulated/0/`) of your phone, simply create a folder (_e.g.,_ `Phone`) in the `syncthing` of the phone and check the box to synchronize it with the computer that has been added.
 
-Once this is done, the computer's syncthing will display a notification that the phone would like to share the folder (e.g. `Phone`), then simply accept the sharing and specify the folder (e.g. `~/Phone`) where the synchronization will take place.
+Once this is done, the computer's syncthing will display a notification that the phone would like to share the folder (_e.g.,_ `Phone`), then simply accept the sharing and specify the folder (_e.g.,_ `~/Phone`) where the synchronization will take place.
 
-One last thing I like to do is synchronize local music between my phone and my computer. To do this, a symbolic link is enough:
+One last thing I like to do is synchronize local music between my phone and my computer. After the Music folder on your phone is created by Syncthing, a symbolic link is enough to do that:
 
 ```sh
 ln -s ~/Phone/Music ~/Music
@@ -920,10 +938,10 @@ pacman -S isync
 
 By default, Google blocks `isync` for email downloads. Therefore, you need to go to Google's security page and enable the "Allow less secure apps" feature.
 
-Next, create all folders that have been specified as Maildirs in your `mbsyncrc` file (e.g. Drafts, gmail, Sent, Trash):
+Next, create all folders that have been specified as Maildirs in your `mbsyncrc` file (_e.g.,_ `gmail/Drafts`, `gmail/Sent`, `gmail/Trash`):
 
 ```sh
-mkdir -p Maildir/{Drafts,gmail,Sent,Trash}
+mkdir -p ~/Maildir/gmail/{Drafts,Sent,Trash}
 ```
 
 Then, retrieve the emails for all channels:
