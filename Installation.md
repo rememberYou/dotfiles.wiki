@@ -414,7 +414,7 @@ reflector --latest 200 --threads 8 --verbose --protocol http --protocol https --
 #### Installation of the packages onto a given root file system
 
 ```sh
-pacstrap /mnt base btrfs-progs linux linux-firmware lvm2
+pacstrap /mnt base btrfs-progs linux linux-firmware lvm2 man-db sudo
 ```
 
 Small details about the given packages to `pacstrap`:
@@ -422,7 +422,9 @@ Small details about the given packages to `pacstrap`:
 - `btrfs-progs`: userspace utilities to manage btrfs filesystems;
 - `linux`: the kernel;
 - `linux-firmware`: the firmware;
-- `lvm2`: utilities for Logical Volume Manager 2.
+- `lvm2`: utilities for Logical Volume Manager 2;
+- `man-db`: utility for reading man pages;
+- `sudo`: give certain users the ability to run some commands as root.
 
 #### Configuration of the system
 
