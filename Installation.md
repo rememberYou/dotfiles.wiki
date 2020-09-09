@@ -675,13 +675,14 @@ yay -S qt5-wayland xorg-server-xwayland
 Complementary to `sway`, install third-party packages:
 
 ```sh
-pacman -S gammastep grim imv light mako slurp swayidle swaylock waybar wf-recorder wofi xbindkeys
+pacman -S gammastep grim imv jq light mako slurp swayidle swaylock waybar wf-recorder wofi xbindkeys
 ```
 
 Small details about third-party packages:
 - `gammastep`: adjusts the color temperature for Wayland;
 - `grim`: region selector for a Wayland compositor;
 - `imv`: image viewer for X11 and Wayland, aimed for tiling window managers;
+- `jq`: command-line JSON processor;
 - `light`: control backlights;
 - `mako`: lightweight notification daemon for a Wayland compositor;
 - `slurp`: allows you to take images for a Wayland compositor;
