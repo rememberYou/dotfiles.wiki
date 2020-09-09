@@ -113,7 +113,7 @@ gpg --export --armor > public.key
 gpg --export-secret-key --armor > private.key
 ```
 
-2. **Your shared GPG files**: my shared GPG files are located in the `~/.config/gnupg/shared/` folder.
+2. **Your shared GPG and SSH files**: my shared GPG files are located in the `~/.config/gnupg/shared/` folder and my SSH files are located in the ~/.local/share/ssh/keys` folder.
 
 3. **Your data**: mostly the `Desktop`, `Documents`, `Downloads`, `Pictures` and `Videos` folders.
 
