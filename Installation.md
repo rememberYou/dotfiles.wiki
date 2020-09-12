@@ -117,7 +117,7 @@ gpg --export-secret-key --armor > private.key
 
 3. **Your data**: mostly the `Desktop`, `Documents`, `Downloads`, `Pictures` and `Videos` folders.
 
-**NOTE:** if like me you have your dotfiles on a GitHub repository, make sure you have pushed your latest changes. The same goes for other repositories related to your other projects.
+**NOTE:** if like me you have your dotfiles on a GitHub repository, make sure you have pushed your latest changes. The same goes for other repositories related to your other projects. Don't forget also to save your virtual machines and containers, mine are in the `~/.local/share/qemu` and ~/.local/share/dockers` folders.
 
 4. **Other type of data**: this can be about your courses (if it is in a separate folder not hosted on GitHub/cloud), your more personal data. In my case, I have a `~/.personal` folder where I like to keep my agenda, notes, summaries, etc.
 
