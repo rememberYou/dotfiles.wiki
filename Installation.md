@@ -791,8 +791,8 @@ Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configurati
 
 ```sh
 pacman -S stow
-git clone https://github.com/rememberYou/dotfiles.git dotfiles
-cd dotfiles
+git clone https://github.com/rememberYou/dotfiles.git .dotfiles
+cd .dotfiles
 chmod +x stowsym.sh
 ./stowsym.sh -i
 
