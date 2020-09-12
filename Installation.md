@@ -1110,3 +1110,19 @@ where the rules to be added to the crontab are:
 */50 * * * * echo "$(yay -Qnq)" > ~/Backups/packages/native.list
 */50 * * * * echo "$(yay -Qmq)" > ~/Backups/packages/foreign.list
 ```
+
+#### Restore your data
+
+If like me you have stored your data on a hard drive, first install `ntfs-3g`:
+
+```sh
+pacman -S ntfs-3
+```
+
+Next, mount the partition of your hard drive (_e.g.,_ `/dev/sad1`):
+
+```sh
+sudo ntfs-3g /dev/sda1 /mnt
+```
+
+Your data is now available in `/mnt`, all you have to do is place it on my system in the right place!
