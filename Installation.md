@@ -1125,4 +1125,8 @@ Next, mount the partition of your hard drive (_e.g.,_ `/dev/sad1`):
 sudo ntfs-3g /dev/sda1 /mnt
 ```
 
-Your data is now available in `/mnt`, all you have to do is place it on my system in the right place!
+Your data is now available in `/mnt`, all you have to do is place it on my system in the right place! When you have finish, unmount the partition of your hard drive:
+
+```sh
+sudo umount /mnt
+```
