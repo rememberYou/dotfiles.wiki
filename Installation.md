@@ -763,10 +763,11 @@ pacman -S qutebrowser pdfjs
 #### Network tools
 
 ```sh
-yay -S gnome-keyring networkmanager-dmenu-git nmap
+yay -S dmenu gnome-keyring networkmanager-dmenu-git nmap
 ```
 
 Small details about third-party packages:
+- `dmenu`: to make `networkmanager-dmenu-git` works
 - `gnome-keyring`: provides limited command-line access to the Gnome keyring.
 - `nmap`: utility for network discovery and security auditing.
 - `networkmanager-dmenu-git`: dmenu for network manager.
