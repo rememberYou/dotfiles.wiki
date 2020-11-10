@@ -1,17 +1,17 @@
 ![Arch Linux Icon](https://upload.wikimedia.org/wikipedia/commons/7/74/Arch_Linux_logo.svg)
 
 <p align="center">
-<a href="#bootable-uefi-usb">Create a bootable UEFI USB</a> &mdash;
-<a href="#before-installation">Before installation</a> &mdash;
-<a href="#secure-erasure">Secure erasure</a> <br />
-<a href="#disk-partitioning">Disk partitioning</a> &mdash;
-<a href="#disk-encryption">Setup the disk encryption</a> &mdash;
+<a href="#bootable-uefi-usb">Create a Bootable UEFI USB</a> &mdash;
+<a href="#before-installation">Before Installation</a> &mdash;
+<a href="#secure-erasure">Secure Erasure</a> <br />
+<a href="#disk-partitioning">Disk Partitioning</a> &mdash;
+<a href="#disk-encryption">Setup the Disk Encryption</a> &mdash;
 <a href="#setup-lvm">Setup the LVM</a> <br />
-<a href="#formatting-fs">Formatting the file systems</a> &mdash;
-<a href="#btrfs-subvolumes">Btrfs subvolumes</a> &mdash;
-<a href="#base-system">Base system</a> <br />
-<a href="#setup-boot-manager">Setup the boot manager</a> &mdash;
-<a href="#graphical-environment">Graphical environment</a>
+<a href="#formatting-fs">Formatting the File Systems</a> &mdash;
+<a href="#btrfs-subvolumes">Btrfs Subvolumes</a> &mdash;
+<a href="#base-system">Base System</a> <br />
+<a href="#setup-boot-manager">Setup the Boot Manager</a> &mdash;
+<a href="#graphical-environment">Graphical Environment</a>
 </p>
 
 ## Installation with LVM on LUKS and Btrfs
@@ -50,14 +50,14 @@ Finally, the `/dev/mapper/lvmvg-root` logical volume will be format in `Btrfs` a
 
 ---
 
-### <a name="bootable-uefi-usb"></a>Create a bootable UEFI USB
+### <a name="bootable-uefi-usb"></a>Create a Bootable UEFI USB
 
 On the assumption that:
 
 -   *X* is the volume ID;
 -   *Y* is the partition ID.
 
-#### Make a FAT32 partition with boot flag  #####
+#### Make a FAT32 Partition With Boot Flag #####
 
 ```sh
 sudo fdisk /dev/sdX
@@ -90,21 +90,21 @@ sudo dd if=archlinux.iso of=/dev/sdX bs=4M status=progress && sync
 
 **NOTE:** as the linux system caches the system buffers, `sync` ensures that all the changes have been made.
 
-#### Start on USB key ####
+#### Start on USB Key ####
 
 To do that, checks the following things:
 
 -   USB Flash Drive is first on the priority of boot;
 -   Secure Boot is disabled.
 
-### <a name="before-installation"></a>Before installation
+### <a name="before-installation"></a>Before Installation
 
 Before proceeding with the installation of Arch Linux, it is important to:
 -   check that you have saved what you need to save;
 -   check if you have an Internet access;
 -   booted in UEFI mode or not.
 
-### What needs to be saved
+### What Needs to Be Saved
 
 This question is specific to each one. However here is what you should save on a hard disk before each reinstallation:
 1. **Your public and private GPG keys**:
@@ -122,7 +122,7 @@ gpg --export-secret-key --armor > private.key
 4. **Other type of data**: this can be about your courses (if it is in a separate folder not hosted on GitHub/cloud), your more personal data. In my case, I have a `~/.personal` folder where I like to keep my agenda, notes, summaries, etc.
 
 
-#### Internet access
+#### Internet Access
 
 To verify that your system has Internet access, you can check it by pinging to any site (_e.g.,_ Google):
 
@@ -130,7 +130,7 @@ To verify that your system has Internet access, you can check it by pinging to a
 ping -c 3 google.com
 ```
 
-#### Boot mode
+#### Boot Mode
 
 To find out if you started in UEFI mode (recommended), simply check that the following command returns a list of defined UEFI variables. Otherwise, it means you have started in BIOS Legacy mode:
 
@@ -138,7 +138,7 @@ To find out if you started in UEFI mode (recommended), simply check that the fol
 efivar -l
 ```
 
-#### System clock
+#### System Clock
 
 Let's enable automatic time synchronization with the remote NTP server:
 
@@ -146,13 +146,13 @@ Let's enable automatic time synchronization with the remote NTP server:
 timedatectl set-ntp true
 ```
 
-### <a name="secure-erasure"></a>Secure erasure
+### <a name="secure-erasure"></a>Secure Erasure
 
 Before the disk partitioning we need to avoid cryptographic attacks or unwanted file recovery. This is done by performing a secure erasure from the disk by overwriting the entire drive with random data. 
 
 **NOTE:** overwriting the entire drive with random data can take hours or even days, according to the size of your drive.
 
-#### SSD memory cell clearing
+#### SSD Memory Cell Clearing
 
 If like me you have an SSD, consider performing a SSD memory cell clearing to minimize flash memory cache artifacts. Otherwise, I invite you to directly go to the <a href="#wipe-empty-disk">next section</a>.
 
@@ -170,7 +170,7 @@ To achieve a SSD memory cell clearing, `hdparms` utility only works for devices 
 pacman -S nvme-cli
 ```
 
-#### Format namespace with new block format
+#### Format Namespace With New Block Format
 
 ```sh
 nvme format -s 1 /dev/nvme0n1
@@ -178,7 +178,7 @@ nvme format -s 1 /dev/nvme0n1
 
 Replace `/dev/nvme0n1` with your SSD name.
 
-#### <a name="wipe-empty-disk"></a>Wipe on an empty disk 
+#### <a name="wipe-empty-disk"></a>Wipe on an Empty Disk
 
 Let's fill our disk with random data to protect ourselves in order to protect ourselves against disclosure of usage patterns.
 
@@ -194,7 +194,7 @@ Once done, check that the container exists:
 lsblk
 ```
 
-##### Wipe the container with zeros 
+##### Wipe the container with zeros
 
 ```sh
 dd if=/dev/zero of=/dev/mapper/to_be_wiped bs=4096 status=progress
@@ -208,7 +208,7 @@ dd if=/dev/zero of=/dev/mapper/to_be_wiped bs=4096 status=progress
 cryptsetup close to_be_wiped
 ```
 
-### <a name="disk-partitioning"></a>Disk partitioning (UEFI)
+### <a name="disk-partitioning"></a>Disk Partitioning (UEFI)
 
 The partitioning that follows concerns the UEFI installation. Be careful if you want to install Arch Linux in a Legacy BIOS mode.
 
@@ -239,7 +239,7 @@ Finally, as mentioned in the introduction, we will format the `root` volume in `
 
 Without going into details, `Btrfs` is stable, allows for better data compression, easily handles snapshots and RAIDs.
 
-#### Creation of the file system
+#### Creation of the File System
 
 In order to know the name of your disk, it is necessary to list the partition tables for the specified devices:
 
@@ -276,7 +276,7 @@ Current type is 'Linux filesystem'Hex code or GUID (L to show codes, Enter = 830
 Changed type of partition to'Linux LVM'
 ```
 
-#### Print the partition table
+#### Print the Partition Table
 
 Before writing the two partitions, check that they are correct by pressing the `p` key. 
 
@@ -287,11 +287,11 @@ You should have such a partition table:
 | 1            | 2048             | 1050623         | 512.0 MiB      | EF00 | EFI System |
 | 2            | 1050624          | 2000409230      | 953.4 GiB      | 8E00 | Linux LVM  |
 
-#### Write the partition table
+#### Write the Partition Table
 
 Now that the partition table is created, all you have to do is write it to the disk by pressing the `w` key.
 
-### <a name="disk-encryption"></a>Setup the disk encryption
+### <a name="disk-encryption"></a>Setup the Disk Encryption
 
 In order to enable disk encryption, we will first create a root LUKS volume, open it and then format it.
 
@@ -324,25 +324,25 @@ The decrypted container is now available at `/dev/mapper/cryptlvm`.
 
 LVM is a logical volume manager for the Linux kernel. It is thanks to it that we can easily resize our partitions if necessary.
 
-#### Create a physical volume on top of the opened LUKS container
+#### Create a Physical Volume on Top of the Opened Luks Container
 
 ```sh
 pvcreate /dev/mapper/cryptlvm
 ```
 
-#### Add the previously created physical volume to a volume group
+#### Add the previously created Physical Volume to a Volume Group
 
 ```sh    
 vgcreate lvmvg /dev/mapper/cryptlvm
 ```
 
-#### Create the root logical volume on the volume group
+#### Create the root Logical Volume on the Volume Group 
 
 ```sh
 lvcreate -l 100%FREE lvmvg -n root
 ```
 
-### <a name="formatting-fs"></a>Formatting the file systems
+### <a name="formatting-fs"></a>Formatting the File Systems
 
 As partitions are created, each of them must be formatted with an appropriate file system:
 
@@ -351,13 +351,13 @@ mkfs.fat -F32 /dev/nvme0n1p1
 mkfs.btrfs -L btrfs /dev/mapper/lvmvg-root
 ```
 
-### <a name="btrfs-subvolumes"></a>Btrfs subvolumes
+### <a name="btrfs-subvolumes"></a>Btrfs Subvolumes
 
 Subvolumes are part of the filesystem with its own and independent file/directory hierarchy, where each subvolumes can share file extents. 
 
 **NOTE:** a snapshot is also a subvolume, but with a given initial content of the original subvolume.
 
-#### Create Btrfs subvolumes
+#### Create Btrfs Subvolumes
 
 ```sh
 mount /dev/mapper/lvmvg-root /mnt
@@ -366,7 +366,7 @@ btrfs subvolume create /mnt/home
 umount /mnt
 ```
 
-#### Mounting Btrfs subvolumes
+#### Mounting Btrfs Subvolumes
 
 ```sh
 SSD_MOUNTS="autodefrag,compress=lzo,discard,inode_cache,noatime,nodev,rw,space_cache,ssd"
@@ -395,7 +395,7 @@ Small details on the options given with the `-o` flag:
 
 ### <a name="base-system"></a>Base system
 
-#### Update mirrors
+#### Update Mirrors
 
 Before changing anything, it is good to make a backup of this file:
 
@@ -410,7 +410,7 @@ pacman -S reflector
 reflector --latest 200 --threads 8 --verbose --protocol http --protocol https --sort rate --save /etc/pacman.d/mirrorlist
 ```
 
-#### Installation of the packages onto a given root file system
+#### Installation of the Packages Onto a Given Root File System
 
 ```sh
 pacstrap /mnt base btrfs-progs linux linux-firmware lvm2 man-db sudo
@@ -425,7 +425,7 @@ Small details about the given packages to `pacstrap`:
 - `man-db`: utility for reading man pages;
 - `sudo`: give certain users the ability to run some commands as root.
 
-#### Configuration of the system
+#### Configuration of the System
 
 In this section, we will configure the system base in order to have a decent environment.
 
@@ -507,7 +507,7 @@ Set the `LANG` variable in `/etc/locale.conf`:
 ```sh
 echo "LANG=en_US.UTF-8" >> /etc/locale.conf
 ```
-##### Network configuration
+##### Network Configuration
 
 Install and enable network management daemon:
 
@@ -585,7 +585,7 @@ Finally, recreate the `initramfs` image:
 mkinitcpio -p linux
 ```
 
-### <a name="setup-boot-manager"></a>Setup the boot manager
+### <a name="setup-boot-manager"></a>Setup the Boot Manager
 
 Since we have an EFI system and we will probably not use all the features of GRUB, we will install `systemd-boot` for our simple UEFI boot manager that executes configured EFI images.
 
@@ -595,7 +595,7 @@ Since we have an EFI system and we will probably not use all the features of GRU
 bootctl install
 ```
 
-#### Configuring the loader
+#### Configuring the Loader
 
 ```sh
 echo "default  arch" > /boot/loader/loader.conf
@@ -610,7 +610,7 @@ Small details about the given parameters entered:
 - `console-mode`: changes UEFI console mode;
 - `editor`: whether to enable the kernel parameters editor or not. Strongly recommended to set this option to `no` to avoid bypass root password and gain root access.
 
-#### Adding the loader
+#### Adding the Loader
 
 To add the loader, it is necessary to distinguish 2 cases:
 1. For AMD processors the microcode updates are available in `linux-firmware`, which is installed as part of the base system.
@@ -649,7 +649,7 @@ umount -R /mnt
 reboot
 ```
 
-### <a name="graphical-environment"></a>Graphical environment
+### <a name="graphical-environment"></a>Graphical Environment
 
 The installation of Arch linux being done, this section can be optional for you, since your desires for the GUI are probably different from mine.
 
@@ -657,7 +657,7 @@ However, if you are interested in trying my graphical environment, then this sec
 
 **NOTE:** This section includes the installation of the main base packages I use, and therefore does not include an exhaustive list.
 
-#### Wayland compositor
+#### Wayland Compositor
 
 To do things right to the end, I invite you to adopt [sway](https://github.com/swaywm/sway), an i3-compatible Wayland compositor:
 
@@ -692,7 +692,7 @@ Small details about third-party packages:
 - `wofi`: program launcher for a Wayland compositor;
 - `xbindkeys`: launch shell commands with your keyboard or your mouse (works also for Wayland).
 
-#### AUR helper
+#### AUR Helper
     
 Unless you want to install all your packages manually, you should use an AUR helper and more specifically [yay](https://github.com/Jguer/yay):
 
@@ -704,7 +704,7 @@ makepkg -sri
 cd .. && rm -r yay
 ```
 
-#### Command-line copy/paste utilities for Wayland
+#### Command-Line Copy/Paste Utilities for Wayland
 
 To avoid problems, I recommend using the development version:
 
@@ -735,7 +735,7 @@ sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.
 mv ~/.oh-my-zsh ~/.conf/oh-my-zsh
 ```
 
-#### Text editor
+#### Text Editor
 
 [GNU Emacs](https://www.gnu.org/software/emacs/), of course:
 
@@ -751,7 +751,7 @@ If you would li ke to install [my GNU Emacs configuration](https://github.com/re
 git clone https://github.com/rememberYou/.emacs.d.git ~/.emacs.d
 ```
 
-#### Web browser
+#### Web Browser
 
 I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driven, vim-like browser based on PyQt5:
 
@@ -759,7 +759,7 @@ I use [qutebrowser](https://github.com/qutebrowser/qutebrowser), a keyboard-driv
 pacman -S qutebrowser pdfjs
 ```
 
-#### Network tools
+#### Network Tools
 
 ```sh
 yay -S dmenu gnome-keyring networkmanager-dmenu-git nmap
@@ -777,7 +777,7 @@ Small details about third-party packages:
 pacman -S ntfs-3g
 ```
 
-#### Image manipulation
+#### Image Manipulation
 
 For what I do, [gimp](https://www.gimp.org/) and [inkscape](https://inkscape.org/), satisfies me:
 
@@ -785,7 +785,7 @@ For what I do, [gimp](https://www.gimp.org/) and [inkscape](https://inkscape.org
 pacman -S gimp inkscape
 ```
 
-#### Install my dotfiles configuration
+#### Install my Dotfiles Configuration
 
 Using [GNU Stow](https://www.gnu.org/software/stow/), installing the configuration of my dotfiles is easy:
 
@@ -800,7 +800,7 @@ ln -sf ~/.config/bash/.bashrc ~
 ln -sf ~/.config/zsh/zshenv ~/.zshenv
 ```
 
-#### Media player
+#### Media Player
 
 I prefer [mpv](https://mpv.io/), because it has a video output based on OpenGL:
 
@@ -965,7 +965,7 @@ Finally, enable and activate the timer:
 systemctl --user enable mbsync.timer --now
 ```
 
-#### RSS/Atom feed reader
+#### RSS/Atom Feed Reader
 
 Even if I use GNU Emacs, I like to read my RSS/Atom feds with [newsboat](https://github.com/newsboat/newsboat), for its performance:
 
@@ -1043,7 +1043,7 @@ To stop loading when it is at 85% of its maximum capacity:
 sudo echo 85 > /sys/class/power_supply/BAT0/charge_stop_threshold
 ```
 
-#### Password manager
+#### Password Manager
 
 ```sh
 pacman -S gopass pass
@@ -1111,7 +1111,7 @@ where the rules to be added to the crontab are:
 */50 * * * * echo "$(yay -Qmq)" > ~/Backups/packages/foreign.list
 ```
 
-#### Restore your data
+#### Restore Your Data
 
 If like me you have stored your data on a hard drive, first install `ntfs-3g`:
 
