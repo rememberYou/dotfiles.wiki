@@ -382,7 +382,6 @@ Small details on the options given with the `-o` flag:
 - `autodefrag`: enable automatic file defragmentation for small random writes in files with a maximum file size of 64K;
 - `compress=lzo`: compresses files with the lzo type which is a lossless data compression algorithm that is focused on decompression speed;
 - `discard`: enable discarding of freed file blocks using TRIM operation (useful for SSD devices);
-- `inode_cache`: enable free inode number caching (may cause an overflow problem when the free space checksums do not match one page);
 - `noatime`: allows measurable performance gains by eliminating the need for the system to write to the file system for files that are simply read;
 - `nodev`: disallows creating and accessing device nodes (used in particular for special files in /dev);
 - `noexec`: does not allow the execution of executable binaries in the mounted file system;
