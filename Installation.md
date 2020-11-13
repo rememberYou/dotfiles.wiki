@@ -369,7 +369,7 @@ umount /mnt
 #### Mounting Btrfs Subvolumes
 
 ```sh
-SSD_MOUNTS="autodefrag,compress=lzo,discard,inode_cache,noatime,nodev,rw,space_cache,ssd"
+SSD_MOUNTS="autodefrag,compress=lzo,discard,noatime,nodev,rw,space_cache,ssd"
 mount -o subvol=root,$SSD_MOUNTS /dev/mapper/lvmvg-root /mnt
 
 mkdir -p /mnt/{boot,home}
