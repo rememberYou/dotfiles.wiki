@@ -1129,3 +1129,11 @@ Your data is now available in `/mnt`, all you have to do is place it on my syste
 ```sh
 sudo umount /mnt
 ```
+
+#### NTP
+
+Useful to synchronize the time with a NTP server.
+
+```sh
+systemctl enable systemd-timesyncd.service --now
+```
