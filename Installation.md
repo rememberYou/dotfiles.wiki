@@ -1137,3 +1137,14 @@ Useful to synchronize the time with a NTP server.
 ```sh
 systemctl enable systemd-timesyncd.service --now
 ```
+
+#### Mouse
+
+I'm using a Razer DeathAdder V2, but pick the drivers for your mouse.
+
+```sh
+yay -S openrazer-meta
+sudo gpasswd -a $USER plugdev
+yay -S linux-header
+yay -S polychromatic-git
+```
