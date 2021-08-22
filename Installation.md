@@ -934,6 +934,8 @@ mu init --maildir ~/mails --my-address=terencio.agozzino@gmail.com
 
 Replace `terencio.agozzino@gmail.com` by your email address.
 
+**NOTE:** you need to use `--my-address` for every e-mail adress you use in a multiple account setup.
+
 To synchronize Maildir and IMAP4 mailboxes, I use `isync`:
 
 ```sh
