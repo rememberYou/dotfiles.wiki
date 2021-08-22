@@ -929,7 +929,7 @@ yay -S mu
 For GNU Emacs:
 
 ```sh
-mu init --maildir ~/Maildir --my-address=terencio.agozzino@gmail.com
+mu init --maildir ~/mails --my-address=terencio.agozzino@gmail.com
 ```
 
 Replace `terencio.agozzino@gmail.com` by your email address.
@@ -942,13 +942,7 @@ pacman -S isync
 
 By default, Google blocks `isync` for email downloads. Therefore, you need to go to Google's security page and enable the "Allow less secure apps" feature.
 
-Next, create all folders that have been specified as Maildirs in your `mbsyncrc` file (_e.g.,_ `gmail/Drafts`, `gmail/Sent`, `gmail/Trash`):
-
-```sh
-mkdir -p ~/Maildir/gmail/{Drafts,Sent,Trash}
-```
-
-Then, retrieve the emails for all channels:
+Next, retrieve the emails for all channels:
 
 ```sh
 mbsync -a
