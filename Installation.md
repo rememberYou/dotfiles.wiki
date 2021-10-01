@@ -734,6 +734,14 @@ sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.
 mv ~/.oh-my-zsh ~/.conf/oh-my-zsh
 ```
 
+To respect XDG base dir specs, I store my ZSH history in a more appropriate place (e.g., `~/.cache/zsh/zsh_history`).
+
+```sh
+touch ~/.cache/zsh/zsh_history
+```
+
+**NOTE:** without its creation, the terminal history will never be saved.
+
 #### Text Editor
 
 [GNU Emacs](https://www.gnu.org/software/emacs/), of course:
