@@ -673,7 +673,7 @@ yay -S qt5-wayland xorg-server-xwayland
 Complementary to `sway`, install third-party packages:
 
 ```sh
-pacman -S gammastep grim imv jq light mako slurp swayidle swaylock waybar wf-recorder wofi xbindkeys
+pacman -S gammastep grim imv jq light mako rofi-lbonn-wayland-git slurp swayidle swaylock waybar wf-recorder xbindkeys
 ```
 
 Small details about third-party packages:
@@ -688,7 +688,7 @@ Small details about third-party packages:
 - `swaylock`: screen locker for a Wayland compositor;
 - `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors;
 - `wf-recorder`: screen recorder for Wlroots based compositors;
-- `wofi`: program launcher for a Wayland compositor;
+- `rofi-lbonn-wayland-git`: program launcher for a Wayland compositor;
 - `xbindkeys`: launch shell commands with your keyboard or your mouse (works also for Wayland).
 
 #### AUR Helper
