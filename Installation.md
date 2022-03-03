@@ -1085,6 +1085,12 @@ pacman -S qemu samba
 pacman -S aspell hunspell hunspell-en_US hunspell-fr
 ```
 
+#### Emojis
+To fix the majority of issues related to emojis, Google Noto emoji does the job.
+```sh
+yay -S noto-fonts-emoji
+```
+
 #### Python
 
 ```sh
