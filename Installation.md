@@ -673,7 +673,7 @@ yay -S qt5-wayland xorg-server-xwayland
 Complementary to `sway`, install third-party packages:
 
 ```sh
-pacman -S gammastep grim imv jq light mako rofi-lbonn-wayland-git slurp swayidle swaylock waybar wf-recorder xbindkeys
+pacman -S gammastep grim imv jq light mako rofi-lbonn-wayland-git slurp swappy swayidle swaylock waybar wf-recorder xbindkeys
 ```
 
 Small details about third-party packages:
@@ -684,6 +684,7 @@ Small details about third-party packages:
 - `light`: control backlights;
 - `mako`: lightweight notification daemon for a Wayland compositor;
 - `slurp`: allows you to take images for a Wayland compositor;
+- `swappy`: Wayland native snapshot and editor tool
 - `swayidle`: idle management daemon for a Wayland compositor;
 - `swaylock`: screen locker for a Wayland compositor;
 - `waybar`: highly customizable Wayland bar for Sway and Wlroots based compositors;
