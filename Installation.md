@@ -167,7 +167,7 @@ Replace `/dev/nvme0n1` with your SSD name.
 To achieve a SSD memory cell clearing, `hdparms` utility only works for devices that understand the ATA protocol (cf. [Arch Wiki](https://wiki.archlinux.org/index.php/Solid_state_drive/Memory_cell_clearing)). So, if like me, you have a NVMe SSD, then you need to install `nvme-cli`:
 
 ```sh
-pacman -S nvme-cli
+pacman -Sy nvme-cli
 ```
 
 #### Format Namespace With New Block Format
